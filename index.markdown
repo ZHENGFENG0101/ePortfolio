@@ -4,7 +4,6 @@
 
 layout: default
 title: ZHENG FENG's EPORTFOLIO
-permalink: /ePortfolio
 ---
 
 # Hello, I'm Zheng Feng
