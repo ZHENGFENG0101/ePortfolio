@@ -1,12 +1,12 @@
 ---
-# Feel free to add content and custom Front Matter to this file.
-# To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-
 layout: default
-title: ZHENG FENG's EPORTFOLIO
+title: SUSS ePortfolio
+arcade_start: true
 ---
+{% include introduction.html %}
 
-# Hello, I'm Zheng Feng
+{% include main.html %}
 
-I'm an ICT student at the Singapore University of Social Sciences.
-This portfolio brings together my projects and reflections.
+<script src="{{ '/assets/js/project-picker.js' | relative_url }}" defer></script>
+<script type="module" src="{{ '/assets/js/projects-moon.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/landing-scene.js' | relative_url }}"></script>

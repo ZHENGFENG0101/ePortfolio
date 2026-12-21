@@ -1,1 +1,24 @@
-{{ content }}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ page.title | default: site.title | escape }}</title>
+    {% if page.flickity %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flickity@2.3.0/dist/flickity.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/flickity@2.3.0/dist/flickity.pkgd.min.js"></script>
+    {% endif %}
+    <link
+      rel="stylesheet"
+      href="{{ '/assets/css/style.css' | relative_url }}"
+    />
+    {% if page.arcade_start %}
+    <link rel="stylesheet" href="{{ '/assets/css/arcade-start.css' | relative_url }}">
+    {% endif %}
+  </head>
+  <body>
+    <main>
+      {{ content }}
+    </main>
+  </body>
+</html>

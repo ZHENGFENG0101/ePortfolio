@@ -1,0 +1,89 @@
+﻿# Entries appear in this order. Add photo, photo_alt, and link when ready.
+- id: experiential-team-bonding
+  year: Year 1
+  title: Experiential Team Bonding
+  category: ETB
+  overview: >- 
+    During this 3-day programme, I got to know people from different backgrounds and individuals with
+    unique personalities. But more importantly, I learned more about myself. The aptitude assessment along 
+    with each and every team bonding activity helped in revealing both my character's strengths and weaknesses
+    in a collaborative environment. Under such a short period of time, I believed to have gained valuable 
+    insight into how I contribute as a team player and how I can work more effectively with others, which became
+    something that I worked better towards throughout my student life in SUSS.     
+    
+     
+  challenge: A core memory of a challenging experience during this programme was 
+  reflection: Share what the experience taught you about building trust in a team.
+
+- id: dragonboating
+  year: Year 1
+  title: Dragonboating
+  category: CCA
+  overview: >-
+    Dragonboating is a sport that fosters team camaraderie, sportsmanship and individual resilience. Although
+    it is just a regular recreational sport, I would not discount my year-long experience there as I have met
+    new people who were better than me, both in character and in the sport itself, and also watched me tried 
+    becoming a better version of myself. After numerous practice sessions, our team managed to clinch the Bronze
+    medal for my first ever friendly competition. The event was called the DBHearts. 
+  
+  challenge: >- 
+    There were two types of challenges faced during my time with my DB peers. Firstly, of course, the paddling
+    technique. 
+   
+  reflection: Share what you learned about coordination, discipline, or supporting teammates.
+
+- id: scdf-lifesavers-hackathon
+  year: Year 1
+  title: SCDF Lifesavers Innovation Challenge
+  category: Hackathon
+  overview: Introduce the challenge, your team's idea, and your contribution.
+  challenge: Describe a decision you had to make under time pressure.
+  reflection: Explain what you learned about turning an idea into something you could present or test.
+
+- id: nie301-city-sprouts
+  year: Year 2
+  title: "[NIE301] Working with City Sprouts"
+  category: Community Learning
+  overview: Introduce the City Sprouts experience and what you contributed.
+  challenge: Describe a moment that changed how you understood the community's needs.
+  reflection: Share what you learned about working with community partners.
+
+- id: nie351-bangkok
+  year: Year 3
+  title: "[NIE351] Understanding Animal Welfare @ Bangkok"
+  category: Interdisciplinary Global Learning 
+  overview: Describe what you did in Bangkok and the purpose of the experience.
+  challenge: Explain what required you to adapt in an unfamiliar setting.
+  reflection: Share a perspective you brought back and how it influenced your thinking.
+
+- id: skillsfuture-internship
+  year: Year 3
+  title: Internship @ SkillsFuture
+  category: Work Attachment
+  overview: Introduce your placement, role, and key responsibilities.
+  challenge: Describe a task that pushed you to learn a new skill or way of working.
+  reflection: Share what you learned about applying your studies in the workplace.
+
+- id: meeting-scheduler
+  year: Year 3
+  title: Meeting Scheduler Application
+  category: Mini Passion Project
+  overview: Explain the scheduling problem you wanted to solve and what you built.
+  challenge: Describe a design or implementation choice you had to revisit.
+  reflection: Share what you learned from building the project independently.
+
+- id: rikai-technology-internship
+  year: Year 4
+  title: Internship @ Rikai Technology
+  category: Overseas Work Attachment 
+  overview: Explain why you pursued this placement and what you worked on.
+  challenge: Describe an unfamiliar task and how you approached it.
+  reflection: Share how the experience shaped the skills you want to develop next.
+
+- id: final-year-project
+  year: Year 4
+  title: "[NIE499] Foodgle Inventory Management Project"
+  category: Capstone Project
+  overview: Introduce the problem, what you built, and your responsibilities.
+  challenge: Describe the hardest trade-off you faced and how you made the decision.
+  reflection: Explain what the project brought together from your four years of study.

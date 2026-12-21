@@ -1,0 +1,54 @@
+﻿<section id="projects" class="project-picker" aria-labelledby="projects-title">
+  <canvas class="project-picker__moon" aria-hidden="true"></canvas>
+  {% assign years = site.data.portfolio_projects | group_by: "year" %}
+  {% assign row_count = site.data.portfolio_projects.size | plus: years.size %}
+  {% assign row = 0 %}
+  <div class="project-picker__grid" style="--picker-rows: {{ row_count }}">
+    {% for year in years %}
+    {% assign row = row | plus: 1 %}
+    <h3 class="project-picker__year" style="--picker-row: {{ row }}">{{ year.name | escape }}</h3>
+    {% for project in year.items %}
+    {% assign row = row | plus: 1 %}
+    <div class="project-entry">
+      <button class="project-picker__button" type="button"
+        id="select-{{ project.id }}" aria-controls="project-{{ project.id }}"
+        aria-expanded="false" style="--picker-row: {{ row }}">
+        <span>
+          <span class="project-picker__category">{{ project.category | escape }}</span>
+          <strong>{{ project.title | escape }}</strong>
+        </span>
+        <span class="project-picker__arrow" aria-hidden="true">→</span>
+      </button>
+      <article class="project-detail" id="project-{{ project.id }}" aria-labelledby="title-{{ project.id }}"
+        style="--picker-row: {{ row }}">
+        <p class="project-picker__category">{{ project.year | escape }} · {{ project.category | escape }}</p>
+        <h4 id="title-{{ project.id }}">{{ project.title | escape }}</h4>
+        {% if project.photo and project.photo != "" %}
+        <img class="project-detail__photo" src="{{ project.photo | relative_url }}"
+          alt="{{ project.photo_alt | escape }}" loading="lazy">
+        {% else %}
+        <div class="project-detail__photo project-detail__placeholder">Project photo or screenshot</div>
+        {% endif %}
+        <div class="project-detail__reflection">
+          <section>
+            <h5>Overview</h5>
+            <p>{{ project.overview | escape }}</p>
+          </section>
+          <section>
+            <h5>What challenged me</h5>
+            <p>{{ project.challenge | escape }}</p>
+          </section>
+          <section>
+            <h5>What I learned</h5>
+            <p>{{ project.reflection | escape }}</p>
+          </section>
+        </div>
+        {% if project.link and project.link != "" %}
+        <p><a class="portfolio-intro__link" href="{{ project.link | relative_url | escape }}">View project work</a></p>
+        {% endif %}
+      </article>
+    </div>
+    {% endfor %}
+    {% endfor %}
+  </div>
+</section>
