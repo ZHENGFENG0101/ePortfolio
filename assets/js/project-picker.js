@@ -16,6 +16,7 @@ function selectProject(project) {
     : undefined;
 
   slide?.cancel();
+  activeProject?.panel.querySelectorAll("video").forEach((video) => video.pause());
   activeProject = project;
   projects.forEach(({ button, panel }) => {
     const isOpen = button === activeProject?.button;
@@ -61,3 +62,42 @@ motion.addEventListener("change", () => slide?.cancel());
 
 selectProject(layout.matches ? projects[0] : null);
 picker.classList.add("project-picker--interactive");
+
+picker.querySelectorAll(".project-gallery__controls").forEach((controls) => {
+  const track = controls.previousElementSibling;
+  const indicators = controls.querySelectorAll("[data-photo-index]");
+  const slides = Array.from(track.children);
+
+  function slidePosition(slide) {
+    return slide.offsetLeft + (slide.offsetWidth - track.clientWidth) / 2;
+  }
+
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener("click", () => {
+      track.scrollTo({
+        left: slidePosition(slides[index]),
+        behavior: motion.matches ? "smooth" : "instant",
+      });
+    });
+  });
+
+  track.addEventListener("scroll", () => {
+    if (!track.clientWidth) return;
+
+    const current = slides.reduce((nearest, slide, index) => {
+      const distance = Math.abs(slidePosition(slide) - track.scrollLeft);
+      const nearestDistance = Math.abs(slidePosition(slides[nearest]) - track.scrollLeft);
+      return distance < nearestDistance ? index : nearest;
+    }, 0);
+    controls.style.setProperty("--gallery-current", String(current));
+    indicators.forEach((indicator, index) => {
+      if (index === current) {
+        indicator.setAttribute("aria-current", "true");
+      } else {
+        indicator.removeAttribute("aria-current");
+      }
+    });
+  });
+
+  controls.hidden = false;
+});

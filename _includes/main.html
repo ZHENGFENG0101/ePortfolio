@@ -23,24 +23,52 @@
         style="--picker-row: {{ row }}">
         <p class="project-picker__category">{{ project.year | escape }} · {{ project.category | escape }}</p>
         <h4 id="title-{{ project.id }}">{{ project.title | escape }}</h4>
-        {% if project.photo and project.photo != "" %}
+        {% if project.photos and project.photos.size > 0 %}
+        <div class="project-gallery{% if project.photos.size > 1 %} project-gallery--multiple{% endif %}">
+          <div class="project-gallery__track"{% if project.photos.size > 1 %}
+            id="photos-{{ project.id }}" role="region" aria-label="Project gallery" tabindex="0"{% endif %}>
+            {% for photo in project.photos %}
+            {% if photo.type == "video" %}
+            <video class="project-detail__photo" controls playsinline preload="metadata"
+              aria-label="{{ photo.alt | default: 'Project video' | escape }}">
+              <source src="{{ photo.src | relative_url | escape }}" type="video/mp4">
+            </video>
+            {% else %}
+            <img class="project-detail__photo" src="{{ photo.src | relative_url | escape }}"
+              alt="{{ photo.alt | escape }}" loading="lazy">
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% if project.photos.size > 1 %}
+          <div class="project-gallery__controls" role="group" aria-label="Choose a slide"
+            style="--gallery-slides: {{ project.photos.size }}" hidden>
+            {% for photo in project.photos %}
+            <button type="button" data-photo-index="{{ forloop.index0 }}" aria-controls="photos-{{ project.id }}"
+              {% if forloop.first %}aria-current="true"{% endif %}>
+              {% if photo.label %}{{ photo.label | escape }}{% elsif photo.type == "video" %}Video {{ forloop.index }}{% else %}Photo {{ forloop.index }}{% endif %}
+            </button>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% elsif project.photo and project.photo != "" %}
         <img class="project-detail__photo" src="{{ project.photo | relative_url }}"
           alt="{{ project.photo_alt | escape }}" loading="lazy">
         {% else %}
         <div class="project-detail__photo project-detail__placeholder">Project photo or screenshot</div>
         {% endif %}
-        <div class="project-detail__reflection">
+        <div class="project-detail__reflection" role="region" aria-label="Project write-up" tabindex="0">
           <section>
             <h5>Overview</h5>
-            <p>{{ project.overview | escape }}</p>
+            {{ project.overview | markdownify }}
           </section>
           <section>
             <h5>What challenged me</h5>
-            <p>{{ project.challenge | escape }}</p>
+            {{ project.challenge | markdownify }}
           </section>
           <section>
-            <h5>What I learned</h5>
-            <p>{{ project.reflection | escape }}</p>
+            <h5>Reflection</h5>
+            {{ project.reflection | markdownify }}
           </section>
         </div>
         {% if project.link and project.link != "" %}
