@@ -17,9 +17,16 @@
           <span class="portfolio-intro__name type-line__text">ZHENG FENG.</span>
         </span>
       </h1>
+      <!-- About Me: typed out in place when the About Me button is clicked.
+           PLACEHOLDER TEXT: replace the paragraphs below with your own. -->
+      <section class="portfolio-intro__about" id="about-me" aria-label="About me" tabindex="-1" hidden>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam.</p>
+        <p>Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.</p>
+      </section>
       <nav class="portfolio-intro__nav" aria-label="Portfolio navigation">
         <div class="portfolio-intro__nav-item">
-          <a class="portfolio-intro__about-button btn fx-59" href="{{ '/about/' | relative_url }}">
+          <a class="portfolio-intro__about-button btn fx-59" href="{{ '/about/' | relative_url }}"
+            aria-controls="about-me" aria-expanded="false">
             {% include flap-label.html text="About Me" %}
           </a>
         </div>

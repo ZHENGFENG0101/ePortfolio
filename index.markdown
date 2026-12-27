@@ -10,3 +10,4 @@ arcade_start: true
 <script src="{{ '/assets/js/project-picker.js' | relative_url }}" defer></script>
 <script type="module" src="{{ '/assets/js/projects-moon.js' | relative_url }}"></script>
 <script type="module" src="{{ '/assets/js/landing-scene.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/about-typing.js' | relative_url }}"></script>
