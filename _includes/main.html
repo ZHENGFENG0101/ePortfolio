@@ -28,15 +28,17 @@
           <div class="project-gallery__track"{% if project.photos.size > 1 %}
             id="photos-{{ project.id }}" role="region" aria-label="Project gallery" tabindex="0"{% endif %}>
             {% for photo in project.photos %}
-            {% if photo.type == "video" %}
-            <video class="project-detail__photo" controls playsinline preload="metadata"
-              aria-label="{{ photo.alt | default: 'Project video' | escape }}">
-              <source src="{{ photo.src | relative_url | escape }}" type="video/mp4">
-            </video>
-            {% else %}
-            <img class="project-detail__photo" src="{{ photo.src | relative_url | escape }}"
-              alt="{{ photo.alt | escape }}" loading="lazy">
-            {% endif %}
+            <div class="project-gallery__slide">
+              {% if photo.type == "video" %}
+              <video class="project-detail__photo" controls playsinline preload="metadata"
+                aria-label="{{ photo.alt | default: 'Project video' | escape }}">
+                <source src="{{ photo.src | relative_url | escape }}" type="video/mp4">
+              </video>
+              {% else %}
+              <img class="project-detail__photo" src="{{ photo.src | relative_url | escape }}"
+                alt="{{ photo.alt | escape }}" loading="lazy">
+              {% endif %}
+            </div>
             {% endfor %}
           </div>
           {% if project.photos.size > 1 %}

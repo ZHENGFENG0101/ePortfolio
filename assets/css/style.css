@@ -481,8 +481,20 @@ html.portfolio-scroll-locked {
   scroll-snap-type: x mandatory;
 }
 
-.project-gallery__track > .project-detail__photo {
+/* Each slide centres its photo or video. The picture keeps its own shape
+   and its frame (border and rounded corners) hugs it exactly, so the
+   picture fills the whole frame with nothing cropped. */
+.project-gallery__slide {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
   scroll-snap-align: start;
+}
+
+.project-gallery__slide > .project-detail__photo {
+  width: auto;
+  max-width: 100%;
+  height: auto;
 }
 
 .project-gallery--multiple .project-gallery__track {
@@ -491,11 +503,21 @@ html.portfolio-scroll-locked {
   display: flex;
   gap: 0.75rem;
   padding-inline: 6%;
+  /* The slide buttons below handle switching, so the strip's own
+     scrollbar is hidden instead of covering the bottom of each photo. */
+  scrollbar-width: none;
+}
+
+.project-gallery--multiple .project-gallery__track::-webkit-scrollbar {
+  display: none;
+}
+
+.project-gallery--multiple .project-gallery__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
 }
 
 .project-gallery--multiple .project-detail__photo {
-  flex: 0 0 100%;
-  scroll-snap-align: center;
   border-radius: 0.65rem;
 }
 
