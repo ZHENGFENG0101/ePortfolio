@@ -9,7 +9,9 @@
     {%- if flap_char == " " -%}
       <span class="fx-flap__gap" aria-hidden="true"></span>
     {%- else -%}
-      <b aria-hidden="true" data-char="{{ flap_char }}" style="--i:{{ forloop.index0 }}">{{ flap_char }}</b>
+      {%- comment -%} Built here so editors don't lint Liquid as CSS. {%- endcomment -%}
+      {%- capture flap_style %}style="--i:{{ forloop.index0 }}"{% endcapture -%}
+      <b aria-hidden="true" data-char="{{ flap_char }}" {{ flap_style }}>{{ flap_char }}</b>
     {%- endif -%}
   {%- endfor -%}
 </span>
