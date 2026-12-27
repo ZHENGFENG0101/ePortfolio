@@ -3,17 +3,22 @@
   year: Year 1
   title: Experiential Team Bonding
   category: ETB
-  overview: >- 
-    During this 3-day programme, I got to know people from different backgrounds and individuals with
-    unique personalities. But more importantly, I learned more about myself. The aptitude assessment along 
-    with each and every team bonding activity helped in revealing both my character's strengths and weaknesses
-    in a collaborative environment. Under such a short period of time, I believed to have gained valuable 
-    insight into how I contribute as a team player and how I can work more effectively with others, which became
-    something that I worked better towards throughout my student life in SUSS.     
-    
-     
-  challenge: A core memory of a challenging experience during this programme was 
-  reflection: Share what the experience taught you about building trust in a team.
+  overview: |-
+    Before starting at SUSS in July 2023, I took part in Experiential Teambuilding (ETB), a three-day orientation programme for incoming freshmen. I was placed in Group 10 with nine other freshmen from very different programmes, including supply chain management, social work, early childhood education, accountancy, marketing and public safety. Before the programme, each of us completed the CliftonStrengths assessment, which we used on the first day to understand our own strengths and how we might work together.
+
+    The highlight was "Journey to the West", a day-long challenge across western Singapore. Using only public transport, our group travelled between the Science Centre, Haw Par Villa, Queenstown and IKEA Alexandra, completing quizzes and tasks at each site. Throughout the day we also had to finish timed special tasks, from filming a group video to solving a riddle about where the organisers were hiding, all while keeping to a tight schedule.
+
+  challenge: |-
+    The biggest challenge was working with a group of strangers under time pressure. We had only met the day before, yet we had to coordinate meeting points, split the tasks at each site and submit our answers on time, while juggling several deadlines at once. Some of us ran late at different points, and keeping everyone together across multiple locations took constant communication in our group chat.
+
+    The weather made things harder. It rained that day, so we had to adapt some of the outdoor activities, look for shelter and adjust our plans as we went, without losing track of the schedule. I helped by submitting several of our quiz answers through the online forms while others handled the photos and videos, which showed me how much smoother things run when everyone takes on a clear role.
+
+  reflection: |-
+    ETB taught me that teamwork doesn't depend on knowing people well. It depends on communicating clearly and trusting each other to do their part. By the end of Journey to the West, a group of strangers had finished every task on time. That happened because we split the work, kept each other updated and adjusted when things didn't go to plan.
+
+    The CliftonStrengths exercise also changed how I think about working in teams. Instead of trying to be good at everything, I learned to notice what I naturally do well and to value the different strengths others bring. In a group with such varied backgrounds, those differences made us better at solving problems, not worse.
+
+    Looking back, ETB was my first taste of the collaboration and adaptability I would need throughout university, from group projects to working with people across disciplines. It reminded me that stepping out of my comfort zone to work with new people is often where the most growth happens.
 
 - id: dragonboating
   year: Year 1
@@ -46,33 +51,28 @@
   year: Year 1
   title: SCDF Lifesavers Innovation Challenge
   category: Hackathon
-  overview: |- 
-    The SCDF-Dell Innovation Challenge 2024 asked participants to use technology to make emergency 
-    response operations more efficient and sustainable. My team proposed SmartAlert, a computer 
-    vision system that uses existing street surveillance cameras to detect obstructions around fire 
-    hydrants and fire engine accessways. 
-    
-    I'm working towards becoming a software and AI/ML engineer, 
-    so I focused on whether our solution was technically feasible. In particular, I looked at how
-    object detection, image processing and automated notifications could fit together into a system 
-    that spots obstructions early and alerts the relevant authorities.
+  overview: |-
+    The SCDF-Dell Innovation Challenge 2024 challenged participants to explore how technology could improve emergency response operations. My team came up with SmartAlert, a computer vision system that uses existing street surveillance cameras to detect vehicles or objects blocking fire hydrants and fire engine accessways. Our proposal made it into the top 16 teams, although we did not progress beyond that stage.
 
-  challenge: |- 
-    Under time pressure, one of our key decisions was how SmartAlert would tell a genuine obstruction 
-    apart from an object passing through a monitored area. Instead of raising an alert as soon as it 
-    detected an object, SmartAlert would use a time-based check and flag only obstructions that stayed 
-    in place. To settle on this, we had to weigh detection accuracy, computational efficiency and the 
-    number of unnecessary alerts against each other.
+    As someone working towards a career in software and AI/ML engineering, I was particularly interested in how we could turn this idea into something technically feasible. I explored how object detection, image processing and automated alerts could work together to identify obstructions and notify the relevant authorities.
 
-  reflection: |- 
-    This experience taught me that turning an idea into a workable solution takes more than picking 
-    the right technology. You have to translate a real-world problem into functional requirements, 
-    test whether the idea is technically feasible and anticipate its limitations. 
-    
-    Working out SmartAlert's proposed workflow showed me that computer vision can do more than recognise objects.
-    When you combine it with decision logic and automated responses, it can solve practical problems. I also 
-    learned to think about false positives, false negatives, privacy concerns and computational costs before 
-    implementation.
+  challenge: |-
+    One of the biggest challenges was figuring out how SmartAlert could distinguish between a genuine obstruction and something that was simply passing through the camera's view. We knew that sending an alert every time an object was detected would not be practical, as too many false alarms could cause authorities to overlook important notifications.
+
+    To address this, we proposed using a time-based check. An object would only be flagged if it remained within a monitored area for a certain period. However, deciding how long that period should be was not straightforward.
+
+    If the time limit was too short, passing vehicles and pedestrians could trigger unnecessary alerts. If it was too long, actual obstructions might go undetected for longer than they should. We also had to consider the additional processing required to track objects over time, especially if the system were deployed across multiple surveillance cameras.
+
+  reflection: |-
+    This experience taught me that coming up with an idea is only the first step. The harder part is figuring out how to make it work in practice. It requires understanding the problem, translating the idea into clear requirements and considering whether the proposed technology can realistically meet those requirements.
+
+    I also gained a better understanding of how computer vision can be applied beyond simply detecting objects in images. By combining object detection with decision-making logic and automated notifications, we could potentially turn raw camera footage into useful information that helps address a real-world problem.
+
+    Another thing I learned was the importance of considering situations beyond ideal conditions. A system might work well in theory, but what happens when it produces false detections or misses an actual obstruction? We also needed to think about privacy concerns when using public surveillance footage and the processing costs of running the system across multiple cameras. These are practical considerations that can determine whether a proposed solution is suitable for real-world use.
+
+    Although we reached the top 16, the experience also made me reflect on what we could have done better. Looking back, having a working prototype or actual surveillance footage to test our assumptions would have made our proposal stronger. It would have allowed us to demonstrate not just what SmartAlert could do, but also provide evidence that it could work.
+
+    Moving forward, I want to apply this mindset to my future projects. Rather than focusing only on what a system is supposed to do, I want to spend more time testing my assumptions and finding ways to demonstrate that the solution actually works.
 
 - id: nie301-city-sprouts
   year: Year 2
