@@ -686,9 +686,9 @@ MIT License, Copyright (c) andrew-demchenk0 (A) */
   .fx-flap {
     --crayon-ink: #2b1d3a;
     /* White paper specks, so the fill looks like crayon on paper. */
-    --crayon-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.7 1.05'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+    --crayon-grain: url("../images/textures/crayon-grain.png");
     /* Faint diagonal strokes, like the direction the crayon was dragged. */
-    --crayon-strokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03 0.5' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.11 0 0 0 0 0.23 1.2 0 0 0 -0.5'/%3E%3C/filter%3E%3Cg transform='translate(100 100) rotate(-30) translate(-160 -160)'%3E%3Crect width='320' height='320' filter='url(%23s)'/%3E%3C/g%3E%3C/svg%3E");
+    --crayon-strokes: url("../images/textures/crayon-strokes.png");
     display: inline-flex;
     align-items: center;
     gap: 4px;

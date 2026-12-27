@@ -40,11 +40,41 @@ body {
   pointer-events: none;
 }
 
-.portfolio-intro__scenery canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
+/* Scenery strips (built by landing-scene.js). Each strip is one tile
+   wider than the screen and slides left by exactly one tile, then loops,
+   so the repeat is seamless. Moving with transform keeps it on the GPU. */
+/* Faded as one group, like the old canvas, so overlapping layers keep
+   their original look. */
+.portfolio-intro__strips {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
   opacity: 0.48;
+}
+
+.portfolio-intro__strip {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: calc(100% + var(--tile-width, 0px));
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-intro__strip {
+    animation: portfolio-scenery-scroll 10s linear infinite;
+  }
+
+  .portfolio-intro__scenery.is-paused .portfolio-intro__strip {
+    animation-play-state: paused;
+  }
+
+  @keyframes portfolio-scenery-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-1 * var(--tile-width, 0px))); }
+  }
 }
 
 .portfolio-intro__scenery::after {
@@ -412,25 +442,22 @@ html.portfolio-scroll-locked {
   color: var(--accent);
 }
 
-/* Blue crayon panel. The texture is drawn in code (an SVG noise filter),
-   so no image file or licence is needed: one layer of long diagonal
-   streaks like crayon strokes, one of fine pigment specks. A white wash on
-   top keeps it pale; all text is at least 4.5:1 on the darkest strokes. */
+/* Blue crayon panel: diagonal crayon streaks and fine pigment specks under
+   a white wash, generated in-house (no licence needed). All text is at
+   least 4.5:1 on the darkest strokes. */
 .project-detail {
   --text: #102a43;
   --muted: #1b3a57;
   --accent: #8a2f55;
   --line: #6fa9c4;
   --page: #f4fafd;
-  --crayon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.42' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.56 0 0 0 0 0.8 1.9 0 0 0 -0.62'/%3E%3C/filter%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.38 0 0 0 0 0.66 2.4 0 0 0 -1.3'/%3E%3C/filter%3E%3Cg transform='translate(600 600) rotate(-28) translate(-1000 -1000)'%3E%3Crect width='2000' height='2000' filter='url(%23s)'/%3E%3C/g%3E%3Crect width='1200' height='1200' filter='url(%23g)'/%3E%3C/svg%3E");
   color-scheme: light;
   min-width: 0;
   padding: clamp(1rem, 4vw, 2rem);
   border: 1px solid var(--line);
-  background:
-    linear-gradient(#ffffff8c, #ffffff8c),
-    var(--crayon) center / cover no-repeat,
-    #e3f3fa;
+  /* Pre-rendered once from an SVG noise texture with the white wash
+     baked in, so the browser never has to regenerate it. */
+  background: #eef7fb url("../images/textures/crayon-panel.jpg") center / cover no-repeat;
   box-shadow: 5px 5px 0 #102a43;
   color: var(--text);
 }

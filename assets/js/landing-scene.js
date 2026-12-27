@@ -1,6 +1,5 @@
 const intro = document.querySelector(".portfolio-intro");
-const canvas = intro.querySelector("canvas");
-const context = canvas.getContext("2d");
+const scenery = intro.querySelector(".portfolio-intro__scenery");
 const pig = intro.querySelector(".portfolio-intro__pig");
 const allowMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
 const start = intro.querySelector(".portfolio-intro__projects-button");
@@ -20,67 +19,51 @@ start.addEventListener("click", () => {
   projects.focus({ preventScroll: true });
 });
 
-if (context) {
-  const layers = Array.from(intro.querySelectorAll("img[data-speed]"), (image) => ({
-    image,
-    speed: Number(image.dataset.speed),
-    offset: 0,
-  }));
-  let width = 0;
-  let height = 0;
-  let frameId = 0;
-  let previousTime;
+// Parallax scenery. Each image becomes one wide strip that the browser
+// slides sideways with a CSS animation. The GPU moves the strips at the
+// screen's full frame rate and resolution, so the motion stays smooth while
+// the page does almost no work per frame. Script only runs on resize.
+const strips = document.createElement("div");
+strips.className = "portfolio-intro__strips";
+scenery.prepend(strips);
 
-  function draw(seconds = 0) {
-    context.clearRect(0, 0, width, height);
-    for (const layer of layers) {
-      const { image } = layer;
-      if (!image.complete || !image.naturalWidth) continue;
+const layers = Array.from(intro.querySelectorAll("img[data-speed]"), (image) => {
+  const strip = document.createElement("div");
+  strip.className = "portfolio-intro__strip";
+  strips.append(strip);
+  return { image, strip, speed: Number(image.dataset.speed) };
+});
 
-      const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-      const tileWidth = Math.ceil(image.naturalWidth * scale);
-      const tileHeight = Math.ceil(image.naturalHeight * scale);
-      if (tileWidth === 0) continue;
-      // Overlap neighboring tiles by one pixel to cover subpixel seams.
-      const tileStep = Math.max(1, tileWidth - 1);
-      layer.offset = (layer.offset + layer.speed * seconds) % tileStep;
+function layoutStrip({ image, strip, speed }) {
+  if (!image.complete || !image.naturalWidth) return;
+  const { clientWidth: width, clientHeight: height } = scenery;
+  // Cover the scenery like the old canvas did, anchored to the bottom.
+  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+  const tileWidth = Math.ceil(image.naturalWidth * scale);
+  const tileHeight = Math.ceil(image.naturalHeight * scale);
+  if (!tileWidth || !speed) return;
 
-      for (let x = -Math.floor(layer.offset); x < width; x += tileStep) {
-        context.drawImage(image, x, height - tileHeight, tileWidth, tileHeight);
-      }
-    }
-  }
-
-  function resize() {
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    draw();
-  }
-
-  function animate(time) {
-    const seconds = previousTime === undefined ? 0 : Math.min((time - previousTime) / 1000, 0.05);
-    previousTime = time;
-    draw(seconds);
-    frameId = requestAnimationFrame(animate);
-  }
-
-  function updateMotion() {
-    cancelAnimationFrame(frameId);
-    previousTime = undefined;
-    draw();
-    if (allowMotion.matches) frameId = requestAnimationFrame(animate);
-  }
-
-  layers.forEach(({ image }) => image.addEventListener("load", () => draw()));
-  new ResizeObserver(resize).observe(intro);
-  allowMotion.addEventListener("change", updateMotion);
-  resize();
-  updateMotion();
+  strip.style.backgroundImage = `url("${image.currentSrc || image.src}")`;
+  strip.style.backgroundSize = `${tileWidth}px ${tileHeight}px`;
+  strip.style.setProperty("--tile-width", `${tileWidth}px`);
+  // Same speed as before: the strip moves one tile width in tileWidth / speed seconds.
+  strip.style.animationDuration = `${tileWidth / speed}s`;
 }
+
+function layoutAll() {
+  layers.forEach(layoutStrip);
+}
+
+layers.forEach((layer) => {
+  if (layer.image.complete) layoutStrip(layer);
+  layer.image.addEventListener("load", () => layoutStrip(layer));
+});
+new ResizeObserver(layoutAll).observe(scenery);
+
+// Pause the strips while the intro is off screen.
+new IntersectionObserver(([entry]) => {
+  scenery.classList.toggle("is-paused", !entry.isIntersecting);
+}).observe(intro);
 
 function hidePig() {
   pig.hidden = true;
