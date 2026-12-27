@@ -1,4 +1,4 @@
-﻿# Entries appear in this order. Add photo, photo_alt, and link when ready.
+# Entries appear in this order. Add photo, photo_alt, and link when ready.
 - id: experiential-team-bonding
   year: Year 1
   title: Experiential Team Bonding
@@ -20,70 +20,295 @@
   title: Dragonboating
   category: CCA
   overview: >-
-    Dragonboating is a sport that fosters team camaraderie, sportsmanship and individual resilience. Although
-    it is just a regular recreational sport, I would not discount my year-long experience there as I have met
-    new people who were better than me, both in character and in the sport itself, and also watched me tried 
-    becoming a better version of myself. After numerous practice sessions, our team managed to clinch the Bronze
-    medal for my first ever friendly competition. The event was called the DBHearts. 
+    Dragonboating has always been a sport that fosters team camaraderie, sportsmanship and individual resilience. However, 
+    that is not all there is to it. Throughout my rowing journey, I made new friends and formed unforgettable memories. I learned 
+    to manage my time better to balance recreational fun with my academics. Most importantly, given the physical and mental demands 
+    of the sport, I learned to put everyone else's efforts before mine and never to give up. 
   
   challenge: >- 
-    There were two types of challenges faced during my time with my DB peers. Firstly, of course, the paddling
-    technique. 
+    The challenges are as cliché as they come. I would like to share about my experience highlighting my struggles. Well, who
+    could have guessed that the nature of this sport required this very thing to be a true dragonboater: Endurance. As we all know, we don't "learn" endurance at a snap of fingers. 
+    Intitially, the paddling and stroking technique was my biggest weakness. Paired with the strenuous training regime, a weak fundamental technique can 
+    set fatigue off fast, and true enough, that happened, countless of times. There were moments when I wanted to give up, as I told my peers, but thankfully, my coach and 
+    team captain kept pushing me to limits I never knew I had in me, not giving up on me and constantly affirming my small, yet noticeable 
+    improvements. An inspirational phrase that left a mark on me is that "the physical growth will come eventually, but what mattered the most was my attitude in 
+    learning." Having displayed endurance throughout this journey, this trait, however, cannot be measured. But, it is still something that I can bring forward to my future and remind
+    myself, in the face of adversity, of times like this, where a diehard attitude will always prevail.  
    
-  reflection: Share what you learned about coordination, discipline, or supporting teammates.
+  reflection: >-
+    Being part of the team for almost a year, I was able to contribute in many ways. Share what you learned about coordination, discipline, or supporting teammates.
 
 - id: scdf-lifesavers-hackathon
   year: Year 1
   title: SCDF Lifesavers Innovation Challenge
   category: Hackathon
-  overview: Introduce the challenge, your team's idea, and your contribution.
-  challenge: Describe a decision you had to make under time pressure.
-  reflection: Explain what you learned about turning an idea into something you could present or test.
+  overview: |- 
+    The SCDF-Dell Innovation Challenge 2024 asked participants to use technology to make emergency 
+    response operations more efficient and sustainable. My team proposed SmartAlert, a computer 
+    vision system that uses existing street surveillance cameras to detect obstructions around fire 
+    hydrants and fire engine accessways. 
+    
+    I'm working towards becoming a software and AI/ML engineer, 
+    so I focused on whether our solution was technically feasible. In particular, I looked at how
+    object detection, image processing and automated notifications could fit together into a system 
+    that spots obstructions early and alerts the relevant authorities.
+
+  challenge: |- 
+    Under time pressure, one of our key decisions was how SmartAlert would tell a genuine obstruction 
+    apart from an object passing through a monitored area. Instead of raising an alert as soon as it 
+    detected an object, SmartAlert would use a time-based check and flag only obstructions that stayed 
+    in place. To settle on this, we had to weigh detection accuracy, computational efficiency and the 
+    number of unnecessary alerts against each other.
+
+  reflection: |- 
+    This experience taught me that turning an idea into a workable solution takes more than picking 
+    the right technology. You have to translate a real-world problem into functional requirements, 
+    test whether the idea is technically feasible and anticipate its limitations. 
+    
+    Working out SmartAlert's proposed workflow showed me that computer vision can do more than recognise objects.
+    When you combine it with decision logic and automated responses, it can solve practical problems. I also 
+    learned to think about false positives, false negatives, privacy concerns and computational costs before 
+    implementation.
 
 - id: nie301-city-sprouts
   year: Year 2
-  title: "[NIE301] Working with City Sprouts"
-  category: Community Learning
-  overview: Introduce the City Sprouts experience and what you contributed.
-  challenge: Describe a moment that changed how you understood the community's needs.
-  reflection: Share what you learned about working with community partners.
+  title: Working with City Sprouts
+  category: "[NIE301] Community Learning"
+  overview: |-
+    In NIE301 Learning with Communities (January 2025), my group of five worked with City Sprouts, a social enterprise that runs urban farms to reconnect people with nature and food. We planned and ran a one-day programme, City Sprouts for Seniors: Knowledge on Nutrition, Health & Growth, for seniors from an Active Ageing Centre.
+    
+    Our research found that many seniors in Singapore receive plenty of donated food. Much of it, though, such as instant noodles, biscuits and luncheon meat, doesn't suit conditions like diabetes or hypertension. For many seniors, the problem was getting food they could actually eat, more than getting food at all. Our programme paired a sharing session on nutrition with a hands-on workshop where seniors built their own planters from recycled materials, giving them a small, reliable source of fresh food.
+    
+    I helped plan the programme using a theory of change, a logic model, SMART indicators and a Gantt chart, and co-facilitated the workshop on event day at Vidacity.
+    
+  challenge: |-
+    Two moments shaped my learning. The first came early, at a City Sprouts youth workshop at their Henderson farm, where I was paired with a teenager to guide him through a craft activity. He was energetic and easily distracted. I'm introverted and had little experience with teenagers, so I tried to break the ice by acting as his friend. That made it hard to redirect him when his attention drifted. Using the Service-Learning quadrant, I placed myself at "high learning, low service": I learned a lot, but he didn't get as much from the activity as he could have.
+    
+    The second came on event day. Some of the seniors spoke a different language from us, which made our nutrition presentation harder to follow. My teammates quickly switched to visuals and simpler language. During the hands-on activity, I spoke with participants one-on-one. As they relaxed, they began sharing stories about their lives, and several turned out to be experienced gardeners who knew far more about planting than we did.
+  
+  reflection: |-
+    I used Kolb's experiential learning cycle to make sense of these experiences. Reflecting on the youth workshop, I realised his behaviour reflected a different learning style rather than defiance, and that I needed to balance friendliness with enough structure to guide him. I carried that lesson into the seniors' workshop. I set myself a goal of moving into "high learning, high service" and adopted a more respectful, measured tone for an older audience. The seniors' feedback was positive, and several said they wanted to try what they had learned at home.
+    
+    The biggest change was in how I see community engagement. I started out seeing service as one-way: we bring knowledge and help. The seniors' gardening experience changed that, and so did advice from City Sprouts to swap our tomato seedlings for Brazilian spinach or sweet potato, which were less likely to be damaged during the activity. Both showed me that reciprocity is real. The community and our partner often knew things we didn't, and the programme was better because we listened.
+    
+    Through this module, I grew in empathy by learning to see situations from the perspective of people very different from me, and in adaptability by adjusting how I communicated for teenagers and then for seniors. I also gained a clearer sense of community mindedness: food security in Singapore is less straightforward than it looks, and vulnerable groups can be overlooked even when support exists. Working with my teammates and City Sprouts through feedback and changes of plan strengthened my collaboration.
+    
+    I also saw the programme's limits. A single session can raise awareness, but building healthier habits takes sustained follow-up, which was beyond our project's scope. If I take on community work in future, I want to design for that longer-term impact from the start. More than anything, this module reaffirmed something I have long believed, inspired by my grandmother's example: I want to make a real difference to the people around me.
 
 - id: nie351-bangkok
   year: Year 3
-  title: "[NIE351] Understanding Animal Welfare @ Bangkok"
-  category: Interdisciplinary Global Learning 
-  overview: Describe what you did in Bangkok and the purpose of the experience.
-  challenge: Explain what required you to adapt in an unfamiliar setting.
-  reflection: Share a perspective you brought back and how it influenced your thinking.
+  title: "Understanding Animal Welfare @ Bangkok"
+  category: "[NIE351] Interdisciplinary Global Learning" 
+  overview: |-
+    In NIE351 Interdisciplinary Global Learning (2026), my group studied wildlife tourism in Thailand ahead of a field trip to Bangkok. We framed our topic as a wicked problem: animal attractions bring jobs and income to local communities, but the same business model can reward practices that harm animal welfare. Reform is therefore hard without hurting livelihoods, cultural practices and tourism revenue.
+
+    Before the trip, we built a research plan using tools from NIE201. Our PESTLE analysis mapped the political, economic, social, technological, legal and environmental factors behind the problem, and we identified the disciplines that could help us understand it: animal welfare science and ethics, tourism studies, economics and policy. In Bangkok, we visited three sites: Kid Dee Farm, a small organic poultry farm; The Zookeeper, an animal interaction venue; and Khao Kheow Open Zoo, a large zoo with more than 8,000 animals.
+  
+  challenge: |- 
+    The hardest part was reconciling what I had read with what I saw. At Kid Dee Farm, the owner explained that his products sell at a premium price, but certified organic feed, longer growth cycles and manual labour eat most of that margin away. He stays afloat partly through support from NGOs such as World Animal Protection. Speaking to him made the trade-off between ethics and income concrete in a way the literature hadn't.
+
+    The Zookeeper showed that a commercial venue can keep interactions guided and low-impact, with clear welfare protocols, while still educating visitors. Khao Kheow challenged my assumptions in the opposite direction. I had expected a large, well-funded zoo to have high welfare standards, but I saw few keepers across the grounds and many animals that looked lethargic or unengaged. I had to be careful about what I concluded. My visit was short, and I might have caught a quiet part of the day rather than a sign of poor management.
+  
+  reflection: |- 
+    The trip showed me why animal tourism is a wicked problem: each stakeholder defines success differently. NGOs and governments may prioritise welfare, caregivers and operators rely on the income, and tourists' demand for close interactions shapes what venues offer. As Rittel and Webber (1973) argue, solutions to wicked problems are judged as better or worse depending on who is judging, not as simply right or wrong. Risk analysis from NIE201 helped me see the trade-offs more clearly. Banning performances reduces welfare risks but creates financial risks for mahouts and operators, while allowing them supports livelihoods but raises the risk of exploitation.
+
+    Khao Kheow also made me question how welfare is measured. Frameworks such as the Five Domains Model consider animals' emotional and behavioural needs as well as their physical ones, but regulations often focus on what is easy to check, like enclosure size and safety barriers. A zoo can meet every legal benchmark and still fail to keep its animals engaged.
+
+    I grew most in interdisciplinary thinking. No single field could explain what we saw, and our analysis improved when we combined ethical, economic and policy perspectives. The fieldwork also built my empathy, since hearing the farm owner talk about his work helped me understand stakeholders whose priorities differ from mine. Working with groupmates from different disciplines strengthened my collaboration. We often interpreted the same findings differently, and reaching a shared view took active listening and some humility about my own biases. The caution I needed at Khao Kheow sharpened my reflectiveness, especially about drawing conclusions from limited evidence.
+
+    This module changed how I approach complex problems. Reading reports alone wasn't enough; going to the sites and talking to people let me test the literature against what was actually happening. I want to keep that habit of combining research with first-hand inquiry, and of using tools like PESTLE to break big problems into parts I can analyse before deciding what to do.
 
 - id: skillsfuture-internship
   year: Year 3
   title: Internship @ SkillsFuture
   category: Work Attachment
-  overview: Introduce your placement, role, and key responsibilities.
-  challenge: Describe a task that pushed you to learn a new skill or way of working.
-  reflection: Share what you learned about applying your studies in the workplace.
+  overview: |-
+    For my work attachment, I joined SkillsFuture Singapore's Digital Enablement and Operations Division (Training Partners & Individuals). My team manages system enhancements and production operations for the Training Allowance System (TAS), which administers full-time and part-time training allowance disbursements for eligible individuals through a public portal and an internal agency portal. I worked within a project team of three Business Analysts, a Project Manager and our Division Director, alongside the appointed vendor responsible for system development and implementation.
+
+    I had two main areas of responsibility. The first was quality assurance across the software testing lifecycle. Before User Acceptance Testing (UAT), I reviewed functional requirements, vetted vendor-prepared test scripts, and worked with the vendor's QA team on System Integration Testing (SIT) checklists for each Minimum Viable Product (MVP) scenario, specifying pre-conditions, test steps and expected outcomes. During UAT, I executed end-to-end and edge-case test cases on both portals and tracked defects through Jira. I also supported the impact assessment of Change Requests (CRs) for feasibility, priority and effect on the project timeline.
+
+    The second was post-patching data verification for the go-live of the Part-Time Training Allowance System (PT TAS). This involved reconciling course data across the Training Grant System (TGS) course registry, MySkillsFuture (MySF) and source datasets from SSG's Quality Management and Industry Development divisions (QMD/IDDs).
+  
+  challenge: |-
+    The data verification task was the most technically demanding. The Patch 1 source data came as multiple worksheets from different Training Providers (TPs), each with its own schema, column naming conventions, data formats and additional metadata fields. Manual consolidation would have caused structural misalignment, producing false mismatches during system reconciliation further down the pipeline. I treated it as a data governance problem rather than a formatting exercise. I built an ETL process in Excel Power Query that mapped equivalent columns across providers, standardised headers and data types, removed fields outside the validation scope, and normalised Course Reference Numbers to prevent join failures.
+
+    I then designed an automated verification workflow. It merged the consolidated dataset with API pull results from TGS and MySF, using Course Reference Number as the primary key, and used custom and conditional columns to validate four things: whether each course existed on both platforms, whether the API returned a non-zero part-time duration, whether computed training months matched the expected duration logic, and whether tagging codes met scheme requirements.
+
+    The validation flagged 58 courses with mismatched training-month calculations and 711 records missing from MySF. Before escalating, I applied reflection-in-action to rule out errors in my own pipeline. I re-validated join logic, reconciled row counts before and after each merge, checked for whitespace and hidden-character mismatches in key fields, and considered whether the API snapshot and patch dataset were taken at different times. I then exported the data to CSV and independently reproduced the analysis in Python using pandas, re-running the joins, applying string-cleaning functions and recomputing the duration calculations. This cross-tool validation confirmed the anomalies were genuine and not artefacts of tool-specific logic.
+
+    Because these discrepancies could affect learner eligibility and allowance processing, I treated them as a system risk rather than isolated data errors. I isolated the affected records into documented subsets and proposed appending them to the Patch 2 validation set, deduplicated by Course Reference Number so the latest patch data took precedence. This gave the team a controlled way to remediate the anomalies without compromising dataset integrity.
+
+  reflection: |-
+    Reflecting on the task afterwards, I learned that technical correctness and business value are not the same thing. Detecting the discrepancies was only half the job. The more critical step was verifying my methodology and communicating evidence-based findings so the project team could act without delaying the rollout. In a high-stakes, public-facing system like PT TAS, escalating unverified figures would have created unnecessary rework and eroded confidence in the validation results.
+
+    UAT reshaped my understanding of software testing. I had assumed that once SIT passed, UAT would be little more than a sign-off. In fact, internal stakeholders found defects that technical testing had missed. They tested under realistic operating conditions, such as time pressure, incomplete information and multitasking, and with domain knowledge of edge cases that the functional documentation didn't capture, including retroactive applications and concurrent course enrolments. SIT confirms technical correctness and integration between modules; UAT confirms business fitness. In future, I would build a user-centred perspective into test design from the start, anticipating where real users might deviate from documented workflows.
+
+    The attachment showed me how directly my ICT coursework applies in a production environment. Techniques from ICT233 and ICT330, including data transformation, schema standardisation and validation, were the foundation for the consolidation and reconciliation work. The task also called for critical thinking: challenging the reliability of every data source to avoid "garbage in, garbage out", applying logical reasoning to my own transformation logic before attributing errors to upstream systems, and using systems thinking to trace how one discrepancy could cascade through API integrations into eligibility checks and allowance disbursement. My digital and data literacy grew through hands-on use of tools not covered in school, including Jira for issue tracking, Confluence for requirements documentation, batch jobs, and AWS Step Functions for orchestrating automated background processes.
+
+    I also developed communication and collaboration skills. I watched Business Analysts run whiteboarding sessions to elicit and clarify requirements, then translate stakeholder feedback into actionable specifications for the vendor. During UAT, I documented defects precisely and helped align the priorities of analysts, project managers, the vendor and business users. Getting up to speed on extensive Confluence documentation, which I broke down using mind maps to visualise process dependencies and identify requirement gaps, built my learning agility. Looking ahead, I would push for upstream data quality controls, such as a locked Excel template or a standardised CSV schema for TP submissions, so validation happens at the point of submission rather than through cleanup afterwards.
+
+    I started this attachment with no experience of production-level systems. I finished it knowing what kind of engineer I want to be: one who understands the business context, validates my own work rigorously, and remembers that real people depend on the integrity of the data.
 
 - id: meeting-scheduler
   year: Year 3
   title: Meeting Scheduler Application
   category: Mini Passion Project
-  overview: Explain the scheduling problem you wanted to solve and what you built.
-  challenge: Describe a design or implementation choice you had to revisit.
-  reflection: Share what you learned from building the project independently.
+  photos:
+    - src: "/assets/images/projects/Screenshot 2026-12-22 160144.png"
+      alt: "Screenshot of the Meeting Scheduler application"
+      label: Screenshot
+    - src: "/assets/images/projects/Meeting Scheduler demo.mp4"
+      type: video
+      alt: "Meeting Scheduler application demo"
+      label: Demo video
+  overview: |-
+    During my work attachment at SkillsFuture Singapore, I built the Meeting Scheduler, a desktop application that finds the best meeting time from a team's availability poll. Senior stakeholders submit their availability in a shared spreadsheet, with one row per person and one column per date. Finding a slot that works for everyone then means cross-referencing every cell by hand. My tool automates this: the user loads the poll as a CSV or Excel file, chooses who must attend and sets the meeting length, and the app returns the best available slots.
 
-- id: rikai-technology-internship
+    I built it in Python, using pandas and openpyxl for data ingestion and Tkinter for the graphical user interface. I packaged it as a standalone Windows executable with PyInstaller, so colleagues without Python installed can run it, and I managed the source code with Git.
+  
+  challenge: |- 
+    The hardest part was parsing the input. People fill in availability polls in free text, not a fixed format. A single column might contain "9-10am, 3-5pm", "2.30PM-4PM", "9-11am; 5-6pm", "AM/PM", "AM/3-4PM" or "NA on leave". A rigid parser would either reject most of these entries or misread them, which would make the results wrong.
+
+    I wrote a parsing function that uses regular expressions to normalise the input before interpreting it. It handles comma and semicolon delimiters; minutes written with a colon, a full stop or stray spaces; missing AM/PM markers, which it infers from the other end of the range; shorthand such as "AM/PM" for a full day; and keywords like "NA", "on leave" and "unavailable". Every entry is converted into a list of time intervals in 24-hour decimal format, which the scheduling logic can compare reliably.
+
+    The second challenge was what to do when no slot works for everyone, which happens often with busy senior staff. I designed a two-tier ranking algorithm. It first computes the intersection of all required attendees' intervals for each date and keeps only windows long enough for the meeting. If it finds a slot where everyone required is free, it reports it as a perfect match and lists which optional attendees can also join. If not, it falls back to the best alternatives, ranked by how many required attendees can make it and then by overall attendance, and it shows exactly who is unavailable in each slot. That lets the organiser make an informed trade-off instead of starting from scratch.
+  
+  reflection: |-
+    This project taught me to design for real user behaviour rather than ideal input. My first instinct was to require a strict template. But it was more practical to make the parser tolerant of how people actually write, because the tool is only useful if it works on the polls colleagues already send around. This is the same lesson I learned from User Acceptance Testing during the attachment: real users rarely follow the documented workflow, and good software has to account for that.
+
+    I also learned to think beyond the code. A script that only I could run would have had limited value, so I added a GUI with step-by-step controls, built an in-app quick-start guide, and packaged the tool as an executable so non-technical colleagues could use it without setup. Seeing the tool through from parsing and algorithm design to the interface, packaging and documentation gave me a clearer picture of the full software development lifecycle.
+
+    The project strengthened my digital and data literacy through hands-on work with data parsing, interval logic and application packaging, and my thinking skills in breaking a messy, everyday problem into components that could be solved systematically. It also reflected my interest in software engineering for its practical value: using technology to remove repetitive manual work so people can spend their time on decisions that need human judgement.
+
+- id: rikai-bouncer-ap-mcp
   year: Year 4
-  title: Internship @ Rikai Technology
-  category: Overseas Work Attachment 
-  overview: Explain why you pursued this placement and what you worked on.
-  challenge: Describe an unfamiliar task and how you approached it.
-  reflection: Share how the experience shaped the skills you want to develop next.
+  title: "Building an AI Agent for Invoice Control"
+  category: Rikai Internship
+  overview: |-
+    During my first month at RIKAI, I worked with another intern to develop Bouncer AP MCP, an accounts-payable (AP) agent designed for small businesses in Singapore.
+
+    Processing supplier invoices involves several checks before payment can be made. AP clerks need to verify that invoices match purchase orders, goods have been received, GST is calculated correctly and the same invoice has not already been paid. Since most invoices are straightforward, these checks can become repetitive. However, overlooking something as simple as a duplicate invoice or a change in a supplier's bank details can lead to financial losses.
+
+    Bouncer AP MCP automates much of this checking process. Each invoice goes through a fixed LangGraph pipeline and is assigned one of three outcomes: auto (cleared for payment), review (held for human verification) or reject. Reviewers can access pending cases through a web page or interact with the system through Claude or Codex using the Model Context Protocol (MCP).
+
+    I was mainly responsible for developing the core processing pipeline, including:
+
+    - Designing the data contracts, domain models and ports. I also introduced a Ledger protocol so we could switch from an in-memory ledger to PostgreSQL without changing the components that depend on it.
+    - Developing a regex-based invoice extractor using PyMuPDF and implementing validation for required fields, line-item calculations and GST rates based on the invoice date.
+    - Building the three-way matching process (invoice, purchase order and goods receipt), duplicate detection using a normalised invoice key, risk scoring and the `decide()` routing function.
+    - Implementing guard rules to detect potential business email compromise attempts, such as fraudulent emails claiming that a supplier's bank details have changed.
+    - Developing the LangGraph workflow, service layer and audit trail. I also worked with my teammate on the PostgreSQL ledger and case store, including Alembic migrations.
+    - Setting up the FastMCP server and its three initial read tools: `process_invoice`, `list_pending_reviews` and `get_invoice_case`. My teammate later extended the MCP implementation.
+
+    In the second phase, I worked on automating invoice intake through email using n8n and Mailpit in Docker Compose. This meant that sending an invoice by email could automatically create a case without someone having to upload it manually. I also implemented duplicate-email protection and an alert for failed email processing. To support scanned invoices, I integrated LlamaParse behind a feature flag.
+
+  challenge: |-
+    One of the biggest challenges was deciding how much authority the AI should have, especially when the system was handling financial information.
+
+    Invoices come from external suppliers, so their contents cannot always be trusted. For example, a malicious PDF could contain hidden instructions telling an AI to ignore previous instructions and approve an invoice. We needed to make sure that these instructions could not influence the system's decisions.
+
+    We addressed this through two important design choices.
+
+    First, the `decide()` function was designed to be deterministic. It makes routing decisions based on issue codes, risk scores and invoice amounts. It does not import an AI model or access the database directly. This means the same inputs will always produce the same outcome, making decisions easier to test and audit.
+
+    Second, invoices held for review can only be approved by a human. The MCP layer acts as an interface to the existing service rather than having its own decision-making logic. An AI assistant can retrieve invoice information and relay a reviewer's decision, but it cannot independently approve an invoice.
+
+    Another challenge was handling the different ways suppliers format their invoices. Not everyone uses the same field names. For example, an invoice number might appear as "Inv. No.", "Invoice Number" or even "Nombor Invois". Line items can also be arranged in tables spanning multiple pages.
+
+    To handle these variations, I developed a second extractor and tested it against 40 documents across seven templates. Rather than guessing when the extracted information was unreliable, the system would raise a `LOW_CONFIDENCE` issue and send the invoice for human review. Similarly, invoices processed through LlamaParse were always routed to review instead of being automatically approved. I also made sure the LlamaCloud API key was kept out of the repository, logs and tickets.
+
+  reflection: |-
+    Working on Bouncer AP MCP changed how I viewed the role of AI in a real business application. Initially, I was more interested in exploring what the AI agent could automate. However, I realised that giving an AI too much control is not always the best approach, particularly when financial transactions are involved.
+
+    I learned that AI is more useful when it supports the process rather than controls it. In our system, language models help with reading and assisting users, while the actual approval routing is handled by deterministic code. Writing `decide()` as a pure function and testing it with different scenarios using pytest also helped me understand the importance of making system behaviour predictable and reproducible.
+
+    Beyond the technical work, I gained experience working through a proper software development workflow. I used separate branches for tickets, followed Conventional Commits and submitted pull requests for my teammate to review. During reviews, I was expected to explain my design choices and justify how different parts of the system worked. We also separated implementation and evaluation tasks: I developed the layout extractor while my teammate evaluated its performance.
+
+    Having to explain and defend my decisions helped improve my communication and collaboration skills. At the same time, learning technologies such as LangGraph, MCP, Docker Compose and n8n within a few weeks pushed me to become more independent in picking up unfamiliar tools. Most importantly, the project made me more aware of the responsibility involved in building AI systems that handle sensitive business data.
+
+- id: rikai-ppe-safety-compliance
+  year: Year 4
+  title: "Training Computer Vision Model for Construction Sites"
+  category: Rikai Internship
+  overview: |-
+    In my second month at RIKAI, I worked with another intern on PPE Safety Compliance, a computer vision system that watches construction-site CCTV for two preventable dangers: workers without hardhats or safety vests, and workers entering danger zones or getting too close to machinery. A YOLOv8 detector finds workers, PPE and machinery in each frame. A rule engine decides who is wearing what, ByteTrack keeps each worker's ID stable across frames, and a time filter raises an alert only when a violation lasts more than 2 seconds. That way one glitchy frame can't cause the alert fatigue that gets safety systems switched off.
+
+    I owned the data and model track:
+
+    - implemented IoU matrices and non-maximum suppression (NMS) from scratch, and computed precision, recall and average precision by hand before using library metrics
+    - ran exploratory data analysis (EDA) and data validation on the Construction Site Safety dataset: 2,605 training, 114 validation and 82 test images across 10 classes
+    - wrote my own training notebook and trained a YOLOv8s model at 960 px for 60 epochs on a Kaggle GPU
+    - evaluated the model on the test split, ran a confidence-threshold sweep on the validation split, and analysed errors by box size
+    - built the geofencing module with Shapely: a worker's foot point is checked against danger-zone polygons, warning rings and machinery proximity, broken polygons are rejected, and every rule is covered by a test
+    - measured GPU and CPU latency against the targets (under 50 ms per frame on GPU, under 100 ms on CPU), compared model sizes with my teammate's nano model to help choose the production weights, and checked the rules and zones against 15 images I labelled by hand
+
+    I'm now in an MLOps phase. I'm serving the detector as a FastAPI service with /health, /predict and /check endpoints, using a stub detector so CI runs without PyTorch, and building a demo page. Still to come: MLflow run tracking, a model card and registry, a CI gate, ONNX export and a Docker image.
+
+  challenge: |-
+    The most important finding came before training. In the EDA, I found 40 training images whose original photo also appeared in the validation or test splits, and 20 of the 31 identifiable source videos had frames in more than one split. This kind of data leakage inflates test scores, because the model is partly tested on scenes it has already seen. I documented the affected files so the team knew how far to trust the evaluation. The EDA also showed that 18.8% of hardhat boxes were under 16 px when images were resized to 640 px. That is why I trained at 960 px instead of the default, to give small objects more pixels.
+
+    The trained model reached a mean mAP@50 of 0.86 on the target classes. Hardhats scored a mAP@50 of 0.93 with 0.99 precision, and safety vests scored 0.89. The aggregate hid an important weakness, though: NO-Hardhat, the class that signals an actual violation, had the lowest scores, with a mAP@50 of 0.59 and recall of 0.63. The confidence sweep made the trade-off concrete. Lowering the threshold catches more violations but raises more false alarms, and that choice directly affects how many safety events supervisors receive.
+
+  reflection: |-
+    This project taught me to read a model's metrics in the context of what it's for. A strong overall mAP looked like success, but on a construction site the classes that matter most are the violations, and a missed unprotected worker gives false comfort. I learned to break results down by class and by object size, and to tie threshold choices to the cost of each kind of error instead of maximising one number.
+
+    I also saw why only one part of the pipeline is a neural network. The geofence, rules and alert timer are plain geometry and logic that can be tested on a laptop with hand-made numbers, so when they go wrong you can see exactly why. Building the FastAPI service showed me the gap between a model that works in a notebook and one other systems can depend on.
+
+    Working to the same professional standards as Bouncer AP, with feature branches, reviewed pull requests and oral checks with my mentor at each milestone, strengthened my communication, since I had to defend each result and explain what the numbers meant. Catching the data leakage built my critical thinking and digital and data literacy: I learned to question a dataset before trusting any score it produces. Moving from training to serving and MLOps built my learning agility, and confirmed my interest in AI/ML engineering: building models that hold up outside the notebook.
 
 - id: final-year-project
   year: Year 4
-  title: "[NIE499] Foodgle Inventory Management Project"
-  category: Capstone Project
-  overview: Introduce the problem, what you built, and your responsibilities.
-  challenge: Describe the hardest trade-off you faced and how you made the decision.
-  reflection: Explain what the project brought together from your four years of study.
+  title: Foodgle Inventory Management Project
+  category: "[NIE499] Capstone Project"
+  overview: |-
+    For my final-year capstone project, my team of three is developing a digital inventory system for Foodgle Pte. Ltd., with our first trial taking place at their Munch drink stall in Ngee Ann Polytechnic.
+
+    Currently, Foodgle conducts stocktakes manually once a month. However, stock levels change every day as items are delivered, sold, used or wasted. Since these movements are not consistently recorded, the inventory records can quickly become different from what is actually available. This makes it harder to plan purchases, avoid wastage and identify why stock discrepancies occur.
+
+    Our team consists of students from three different disciplines. Our project manager is from Business Analytics, while our tech lead and I are from ICT. In our proposal, we identified the main goal as helping Foodgle move from a periodic inventory system to a perpetual one, where stock movements are recorded as they happen.
+
+    We also referred to the DeLone and McLean Information Systems Success Model, which highlights the importance of having reliable information before carrying out analysis. We considered socio-technical systems literature as well, particularly the idea that a system is only useful if the people expected to use it are comfortable adopting it.
+
+    My main responsibilities are focused on developing the system's technical components:
+
+    - **Telegram bot:** Built using Make.com, with routers and a data store to maintain each chat's state. Staff can use it to add stock, check inventory levels and conduct stocktakes.
+    - **Google Sheets backend:** Set up with Master Inventory, Logs and Stocktaking Report tabs. I also developed Google Apps Script web apps to handle stocktake session creation and report generation through single API calls, instead of relying on slower, row-by-row operations in Make.com.
+    - **Telegram Mini App (`add.html`):** Developed a delivery logging interface with live search and a basket, allowing staff to select items and submit delivery records through a Make.com webhook.
+    - **Mock POS page (`pos.html`):** Developed a stock-out interface where staff can scan barcodes or QR codes, or select items from on-screen tiles. Each stock-out entry requires a reason: sold, used, wasted or damaged.
+    - **Testing and design system:** Contributed to a shared design system with light and dark themes, following WCAG 2.2 AA contrast requirements. I also developed Playwright test suites covering 43 checks for the POS page and 33 for the Mini App. External calls are stubbed during testing to ensure that tests cannot accidentally modify the live Google Sheet.
+
+  challenge: |-
+    The biggest challenge was not necessarily the technology, but finding a solution that balanced what the sponsor originally wanted with what we believed would work better for the staff.
+
+    The initial brief described a tablet application with a searchable inventory list, integration with the existing POS system and the ability to estimate the value of remaining stock. However, after considering how the stall operates, our team felt that introducing another standalone application might create more work for the staff. They would have to learn a new system, remember another login and adjust to a different workflow.
+
+    We were concerned that staff might eventually stop using it and return to their existing manual processes. Instead, we proposed using Telegram, which they were already familiar with. This would make the system easier to introduce while avoiding additional licensing and hosting costs.
+
+    Getting the sponsor on board with this approach took several discussions. We had to explain our decisions in terms that mattered to the business, such as cost, ease of adoption and the possibility of staff reverting to paper records, rather than focusing only on the technical advantages.
+
+    At the same time, we recognised that some of the sponsor's original suggestions were worth keeping. For example, their suggestion of having a search bar became the live search feature in our Mini App, while their interest in tracking stock value was incorporated into the Stocktaking Report.
+
+    POS integration was more complicated. The sponsor had mentioned that their existing POS system was quite basic, and our ability to access its data depended on the permissions they could provide. Since we could not guarantee that integration would be possible, we decided to treat it as an optional enhancement rather than make it a core dependency. As an alternative, I developed a mock POS stock-out page so that the team could still demonstrate and test the inventory deduction workflow.
+
+    We also had to manage different opinions within our own team. Coming from different academic backgrounds, we naturally had different priorities. Some discussions focused more on analytics and reporting, while others focused on making sure the system worked reliably. Rather than trying to settle everything upfront, we adopted an iterative build, test and refine approach.
+
+    We started with the core stock logging workflow because both POS integration and future analytics depend on having accurate inventory movement records. At the end of each iteration, we also gathered feedback from the sponsor and stall staff. This allowed us to make adjustments without taking too much time away from their daily operations.
+
+    Another challenge was managing the project alongside my internship at RIKAI. Throughout most of the semester, I was also working on an AI invoice agent and later a computer vision system. Switching between my internship and FYP meant that I could not always rely on remembering where I had left off.
+
+    To manage this, I started maintaining a project documentation file that explains how the different components work together and records technical issues that had previously caused bugs. For example, Make.com arrays start from index 1, every Google Apps Script change requires a new deployment version, and an existing stocktake session must not be restarted.
+
+    Having this documentation, together with the automated Playwright tests, made it much easier to return to the project after a busy internship week. Instead of manually checking everything again, I could run the tests and quickly identify whether anything had broken.
+
+    We also used a Gantt chart to track our milestones and included one to two weeks of buffer time for each deliverable. This helped us manage delays without allowing one unfinished component to affect the entire project timeline.
+
+  reflection: |-
+    This project taught me that understanding the people who will use a system is just as important as knowing how to build it. A technically sound solution does not necessarily mean it will succeed. If the sponsor does not see its value or the staff find it difficult to use, the system may never be properly adopted.
+
+    One of my biggest takeaways was learning to look beyond what stakeholders initially ask for and understand the actual problem they are trying to solve. It also taught me how to explain and justify a different approach using practical reasons rather than relying on technical knowledge alone. This strengthened my communication and teamwork skills, particularly when discussing different expectations and priorities.
+
+    I also learnt the importance of planning around uncertainties. The POS integration was something we could not fully control, so having an alternative approach allowed us to continue developing the project without depending on an external system.
+
+    On a personal level, balancing my internship with my final-year project pushed me to become more organised and independent. I learnt to document my work as I went along, plan tasks ahead and make better use of automated testing. These practices became especially important when I had to switch between projects and return to work I had not touched for some time.
+
+    Most importantly, this project gave me the opportunity to bring together what I have learnt in ICT, business processes and analytics to solve a problem faced by an actual business. It helped me understand that software development is not just about writing code or getting features to work. It is about understanding a problem, working with different people and building something that can be used in practice. Seeing our proposed system take shape and move towards real-world use has made this experience particularly meaningful to me.
