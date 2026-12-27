@@ -332,6 +332,62 @@ html.portfolio-scroll-locked {
   line-height: 1.65;
 }
 
+/* About Me, typed out under the name (see about-typing.js). */
+.portfolio-intro__about {
+  display: grid;
+  gap: 0.9em;
+  max-inline-size: min(52ch, 100%);
+  font-family: "Anonymous Pro", ui-monospace, monospace;
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
+  margin-block-start: calc(-1 * clamp(0.5rem, 2vh, 1.5rem));
+  margin-block-end: clamp(1.25rem, 4vh, 2.5rem);
+  outline: none;
+}
+
+/* Hidden on landing until About Me is clicked. */
+.portfolio-intro__about[hidden] {
+  display: none;
+}
+
+.portfolio-intro__about p {
+  max-width: none;
+  color: #1d2a24;
+  font-size: inherit;
+}
+
+/* While typing, letters not yet typed keep their space (so lines never
+   jump) but are invisible. Screen readers still get the full text. */
+.portfolio-intro__about.is-typing .about-char:not(.is-shown) {
+  opacity: 0;
+}
+
+/* The about caret: a thin bar that adds no width, so text never shifts. */
+.about-caret {
+  display: inline-block;
+  inline-size: 2px;
+  block-size: 1.1em;
+  margin-inline-end: -2px;
+  vertical-align: text-bottom;
+  background: #000;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-caret.is-idle {
+    animation: about-caret-blink 0.55s ease-in-out infinite alternate;
+  }
+
+  @keyframes about-caret-blink {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+}
+
+/* Once About Me opens, the name's caret hands over to the about text. */
+.portfolio-intro__copy.is-about-open .portfolio-intro__name-line::after {
+  animation: none;
+  opacity: 0;
+}
+
 .portfolio-intro__link {
   display: inline-block;
   margin-top: 0.5rem;
