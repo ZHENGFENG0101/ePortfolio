@@ -37,19 +37,8 @@ function selectProject(project) {
 
 projects.forEach((project) => {
   project.button.addEventListener("click", () => {
+    // On wide screens the panel is pinned in view, so no scrolling is needed.
     selectProject(!layout.matches && activeProject === project ? null : project);
-
-    if (!layout.matches) return;
-
-    const { top } = project.button.getBoundingClientRect();
-    const previewHeight = Math.min(project.panel.offsetHeight, window.innerHeight / 2);
-    if (top < 0 || top + previewHeight > window.innerHeight) {
-      project.button.scrollIntoView({
-        block: "start",
-        inline: "nearest",
-        behavior: motion.matches ? "smooth" : "instant",
-      });
-    }
   });
 });
 
