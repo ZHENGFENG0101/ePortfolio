@@ -11,17 +11,22 @@
   <div class="portfolio-intro__inner">
     <div class="portfolio-intro__copy">
       <h1 id="intro-title">
-        <span class="portfolio-intro__greeting">Hi, my name is</span>
-        <span class="portfolio-intro__name-line">
-          <span class="portfolio-intro__name">Zheng Feng.</span>
+        <span class="portfolio-intro__greeting type-line" data-text="Hi, I'm" style="--chars: 7">
+          <span class="type-line__text">Hi, I'm</span>
+        </span>
+        <span class="portfolio-intro__name-line type-line" data-text="ZHENG FENG." style="--chars: 11">
+          <span class="portfolio-intro__name type-line__text">ZHENG FENG.</span>
         </span>
       </h1>
-      <p>
-        I’m an ICT student at SUSS.<br>
-        Check out my ePortfolio :) 
-      </p>
       <nav class="portfolio-intro__nav" aria-label="Portfolio navigation">
-        {% include arcade-start.html %}
+        <div class="portfolio-intro__nav-item">
+          <a class="portfolio-intro__about-button btn fx-59" href="{{ '/about/' | relative_url }}">
+            {% include flap-label.html text="About Me" %}
+          </a>
+        </div>
+        <div class="portfolio-intro__nav-item">
+          {% include arcade-start.html %}
+        </div>
       </nav>
     </div>
   </div>

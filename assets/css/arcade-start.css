@@ -457,13 +457,124 @@
 }
 
 .portfolio-intro__nav {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: clamp(1rem, 3vw, 2.5rem);
+  inset-inline-end: clamp(1rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: max-content;
+  justify-items: end;
+  gap: clamp(0.75rem, 2vh, 1.25rem);
+  max-width: calc(100% - 2rem);
+}
+
+.portfolio-intro__nav-item {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  min-width: 0;
+}
+
+/* From Uiverse.io by andrew-demchenk0 - https://uiverse.io/andrew-demchenk0/kind-ladybug-7
+MIT License, Copyright (c) andrew-demchenk0 (A) */
+.portfolio-loader {
+  flex: 0 0 auto;
+  position: relative;
   display: block;
-  width: min(100%, 19rem);
+  width: 65px;
+  height: 32px;
+  margin: auto;
+}
+
+.portfolio-loader__pacman {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.portfolio-loader__pacman::before,
+.portfolio-loader__pacman::after {
+  position: absolute;
+  width: 32.5px;
+  height: 16.25px;
+  background-color: #eff107;
+  content: "";
+}
+
+.portfolio-loader__pacman::before {
+  border-radius: 100px 100px 0 0;
+  transform: translate(-50%, -50%);
+  transform-origin: center bottom;
+  animation: none;
+}
+
+.portfolio-loader__pacman::after {
+  border-radius: 0 0 100px 100px;
+  transform: translate(-50%, 50%);
+  transform-origin: center top;
+  animation: none;
+}
+
+.portfolio-loader__dot {
+  position: absolute;
+  z-index: -1;
+  top: 5px;
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.portfolio-loader__dot:nth-child(1) {
+  left: 58.5px;
+  animation: none;
+}
+
+.portfolio-loader__dot:nth-child(2) {
+  left: 39px;
+  animation: none;
+}
+
+.portfolio-loader__dot:nth-child(3) {
+  left: 19.5px;
+  animation: none;
+}
+
+.portfolio-loader__dot:nth-child(4) {
+  left: 6.5px;
+  animation: none;
 }
 
 @scope (.portfolio-intro__nav) {
+  .portfolio-intro__about-button {
+    box-sizing: border-box;
+    display: grid;
+    flex: 1 1 auto;
+    place-items: center;
+    min-width: 0;
+    height: clamp(3.25rem, 12vw, 4.75rem);
+    border: 0.375rem solid #99cfd4;
+    border-radius: 10rem;
+    background: #271c22;
+    box-shadow: 0 0.2rem 0.65rem #951d4166;
+    color: #ffd600;
+    font-family: "Anonymous Pro", monospace;
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+    letter-spacing: 0.035em;
+    text-align: center;
+    text-decoration: none;
+    transition: none;
+  }
+
+  .portfolio-intro__about-button:focus-visible {
+    outline: 2px solid #271c22;
+    outline-offset: 4px;
+  }
+
   arcade-machine {
-    width: 100%;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
     height: auto;
     padding: 0.5rem;
     border-radius: 5rem;
@@ -490,7 +601,7 @@
 
   arcade-button-text {
     padding-inline: 0.65rem;
-    font-size: clamp(0.95rem, 2.3vw, 1.25rem);
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
     font-family: "Anonymous Pro", monospace;
     letter-spacing: 0.035em;
     text-align: center;
@@ -522,7 +633,7 @@
   }
 }
 
-.portfolio-intro:has(.portfolio-intro__pig:not([hidden])) .portfolio-intro__nav :is(arcade-button, input) {
+.portfolio-intro:has(.portfolio-intro__pig:not([hidden])) .portfolio-intro__nav :is(.btn, arcade-button, input) {
   cursor: none;
 }
 
@@ -533,4 +644,234 @@
 
 .portfolio-intro__nav arcade-button[data-phase="loading"] arcade-button-text {
   animation: none;
+}
+
+@scope (.portfolio-intro__nav) {
+  .btn {
+    --primary: #f4ff2b;
+    --secondary: #0f191e;
+    --surface: #e2f1f2;
+    --bink: var(--secondary);
+    --bsurf: var(--surface);
+    position: relative;
+    isolation: isolate;
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--bink);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--bink);
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: none;
+    animation: none;
+  }
+
+  .btn-label {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    transition: none;
+  }
+
+  /* Pastel crayon label: each letter sits on its own crayon-coloured tile
+     with a wobbly hand-drawn outline. The tiles pop in like stickers when
+     the buttons appear; on hover a crayon swipe colours them in from left
+     to right and they lift a little. */
+  .fx-flap {
+    --crayon-ink: #2b1d3a;
+    /* White paper specks, so the fill looks like crayon on paper. */
+    --crayon-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.7 1.05'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* Faint diagonal strokes, like the direction the crayon was dragged. */
+    --crayon-strokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03 0.5' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.11 0 0 0 0 0.23 1.2 0 0 0 -0.5'/%3E%3C/filter%3E%3Cg transform='translate(100 100) rotate(-30) translate(-160 -160)'%3E%3Crect width='320' height='320' filter='url(%23s)'/%3E%3C/g%3E%3C/svg%3E");
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: "Anonymous Pro", ui-monospace, monospace;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  .fx-flap b {
+    /* --tint: pastel fill. --deep: outline and hover colour. --tilt: the
+       small resting angle that makes the row look hand-placed. */
+    --tint: #f9c6d3;
+    --deep: #e8a0b6;
+    --tilt: -2deg;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 1.25em;
+    height: 1.9em;
+    box-sizing: border-box;
+    border: 2px solid color-mix(in srgb, var(--deep), var(--crayon-ink) 25%);
+    /* Uneven corners read as a hand-drawn outline. */
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    background:
+      var(--crayon-grain) 0 0 / 60px 60px,
+      var(--crayon-strokes) center / cover no-repeat,
+      var(--tint);
+    color: var(--crayon-ink);
+    font-weight: inherit;
+    transform: rotate(var(--tilt));
+  }
+
+  /* Six pastels, repeating along the word. */
+  .fx-flap b:nth-of-type(6n + 2) { --tint: #fdd5b1; --deep: #f0b27e; --tilt: 1.5deg; }
+  .fx-flap b:nth-of-type(6n + 3) { --tint: #fbeaa0; --deep: #e8cc5e; --tilt: -1deg; }
+  .fx-flap b:nth-of-type(6n + 4) { --tint: #c4ecd4; --deep: #8fd0aa; --tilt: 2deg; }
+  .fx-flap b:nth-of-type(6n + 5) { --tint: #c3e3f7; --deep: #8cc1e4; --tilt: -1.5deg; }
+  .fx-flap b:nth-of-type(6n + 6) { --tint: #dccbf2; --deep: #b49be0; --tilt: 1deg; }
+
+  .fx-flap b:nth-of-type(even) {
+    border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  }
+
+  /* The crayon swipe: a deeper layer of the tile's colour, hidden until
+     hover, then revealed from the left edge. */
+  .fx-flap b::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      var(--crayon-grain) 0 0 / 60px 60px,
+      var(--crayon-strokes) center / cover no-repeat,
+      var(--deep);
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .btn:is(:hover, :focus-visible) .fx-flap b::before {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .fx-flap__gap {
+    width: 0.5em;
+  }
+
+  .fx-flap__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* --crayon-step: delay between neighbouring tiles. */
+    .fx-flap {
+      --crayon-step: 0.07s;
+    }
+
+    /* Sticker pop-in, one tile after another, as the buttons fade in. */
+    .fx-flap b {
+      animation: fx-sticker 520ms cubic-bezier(0.34, 1.56, 0.64, 1)
+        calc(var(--intro-reveal, 2s) + var(--i) * var(--crayon-step)) backwards;
+      transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition-delay: calc(var(--i) * 0.03s);
+    }
+
+    /* Hover: tiles lift and tip the other way, like stickers picked up. */
+    .btn:is(:hover, :focus-visible) .fx-flap b {
+      transform: translateY(-0.15em) rotate(calc(var(--tilt) * -1.5));
+    }
+
+    .fx-flap b::before {
+      transition: clip-path 260ms ease-out;
+      transition-delay: calc(var(--i) * var(--crayon-step));
+    }
+  }
+
+  @keyframes fx-sticker {
+    0% {
+      opacity: 0;
+      transform: scale(0.4) rotate(calc(var(--tilt) - 18deg));
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(var(--tilt));
+    }
+  }
+
+  .btn::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: var(--bink);
+    transition: none;
+  }
+
+  /* No button chrome: the crayon tiles are the button. */
+  .fx-59 {
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    color: var(--secondary);
+  }
+
+  .fx-59::before,
+  .btn::after {
+    display: none;
+  }
+
+  .fx-59:is(:hover, :focus-visible, [data-preview]) {
+    box-shadow: none;
+    transform: none;
+  }
+
+  .btn:focus-visible {
+    outline: 2px dashed #2b1d3a;
+    outline-offset: 6px;
+    border-radius: 12px;
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .btn:disabled::before,
+  .btn:disabled::after {
+    animation: none !important;
+  }
+
+  .portfolio-intro__projects-button {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: auto;
+  }
+
+  .portfolio-intro__about-button {
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn *,
+    .btn::before,
+    .btn::after,
+    .btn *::before,
+    .btn *::after {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }

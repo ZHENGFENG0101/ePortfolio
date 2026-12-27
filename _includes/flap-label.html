@@ -1,0 +1,15 @@
+{%- comment -%}
+  Split-flap button label. Usage: {% include flap-label.html text="About Me" %}
+  Each letter sits on its own plate; spaces become a narrow gap.
+{%- endcomment -%}
+{%- assign flap_chars = include.text | split: "" -%}
+<span class="btn-label fx-flap">
+  <span class="fx-flap__text">{{ include.text }}</span>
+  {%- for flap_char in flap_chars -%}
+    {%- if flap_char == " " -%}
+      <span class="fx-flap__gap" aria-hidden="true"></span>
+    {%- else -%}
+      <b aria-hidden="true" data-char="{{ flap_char }}" style="--i:{{ forloop.index0 }}">{{ flap_char }}</b>
+    {%- endif -%}
+  {%- endfor -%}
+</span>

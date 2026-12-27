@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&display=swap");
 
 :root {
   color-scheme: dark;
@@ -77,6 +78,7 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   padding-block: clamp(1rem, 4vh, 3rem);
+  padding-block-start: clamp(12rem, 26vh, 14rem);
   padding-block-end: clamp(2rem, 12vh, 8rem);
 }
 
@@ -94,7 +96,7 @@ html.portfolio-scroll-locked {
 
 @media (min-width: 48rem) {
   .portfolio-intro__inner {
-    --intro-heading-scale: 3.8vw;
+    --intro-heading-scale: 8vw;
     max-width: none;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
@@ -105,7 +107,7 @@ html.portfolio-scroll-locked {
 }
 
 .portfolio-intro__nav {
-  margin-block-start: clamp(1.25rem, 4vh, 2.5rem);
+  margin-block-start: 0;
 }
 
 .portfolio-intro__copy {
@@ -130,44 +132,150 @@ html.portfolio-scroll-locked {
 }
 
 .portfolio-intro h1 {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6ch;
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
   margin: 0 0 clamp(1.25rem, 4vh, 2.75rem);
-  font-family: "Anonymous Pro", ui-monospace, monospace;
-  font-size: clamp(1rem, min(var(--intro-heading-scale, 5.7vw), 12vh), 5rem);
-  line-height: 1.15;
+  line-height: 1.1;
   white-space: nowrap;
 }
 
+/* "Hi, I'm": small monospace line that types out first. */
+.portfolio-intro__greeting {
+  --caret-width: 2px;
+  color: #000;
+  font-family: "Anonymous Pro", ui-monospace, monospace;
+  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+}
+
+/* The name: big black text. */
 .portfolio-intro__name-line {
-  --name-characters: 11;
-  --name-width: calc(var(--name-characters) * 1ch);
-  flex: 0 0 calc(var(--name-width) + 2px);
+  --caret-width: 3px;
+  color: #000;
+  font-family: "Anonymous Pro", ui-monospace, monospace;
+  font-size: clamp(2.25rem, min(var(--intro-heading-scale, 11vw), 18vh), 8.5rem);
+  font-weight: 700;
+}
+
+/* A typed line. A hidden copy of the text (::before) holds the final size,
+   the visible text sits on top of it, and the caret (::after) glides over
+   both. --chars is the number of letters, set in the HTML. */
+.type-line {
+  display: inline-grid;
+}
+
+.type-line::before,
+.type-line::after,
+.type-line__text {
+  grid-area: 1 / 1;
+}
+
+.type-line::before {
+  content: attr(data-text);
+  padding-inline-end: 4px;
+  visibility: hidden;
+}
+
+.type-line__text {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Typing timeline: a short beat, "Hi, I'm", a pause, then the name.
+     Both lines glide at the same speed (about 0.1s per letter). */
   .portfolio-intro__copy {
-    --typing-duration: 1.8s;
-    --typing-delay: 200ms;
+    --type-start: 0.3s;
+    --greeting-duration: 0.7s;
+    --type-pause: 0.3s;
+    --name-duration: 1.1s;
+    --name-start: calc(var(--type-start) + var(--greeting-duration) + var(--type-pause));
+    --name-end: calc(var(--name-start) + var(--name-duration));
+    /* When the buttons appear (also used by the button tiles). */
+    --intro-reveal: var(--name-start);
   }
 
-  .portfolio-intro__name {
-    /* One step for each character, including the space. */
-    display: block;
-    max-inline-size: calc(100% - 2px);
-    border-inline-end: 2px solid currentColor;
-    overflow: hidden;
-    white-space: nowrap;
-    text-align: start;
+  .portfolio-intro__greeting {
+    --line-start: var(--type-start);
+    --line-duration: var(--greeting-duration);
+  }
+
+  .portfolio-intro__name-line {
+    --line-start: var(--name-start);
+    --line-duration: var(--name-duration);
+  }
+
+  /* The text is uncovered smoothly from left to right. The last 0.8ch of
+     the uncovered part fades out, so each letter fades in as the caret
+     passes instead of being sliced; the reveal runs 0.8ch past the end so
+     the final letter ends fully solid. */
+  .type-line__text {
+    inline-size: 0;
+    /* Cancels the 0.8ch overshoot so it never widens the layout. */
+    margin-inline-end: -0.8ch;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 0.8ch), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 0.8ch), transparent);
+    animation: type-reveal var(--line-duration) linear var(--line-start) both;
+  }
+
+  /* The caret: a thin bar that glides along with the reveal. */
+  .type-line::after {
+    content: "";
+    justify-self: start;
+    inline-size: var(--caret-width);
+    margin-block: 0.1em;
+    background: currentColor;
+    opacity: 0;
     animation:
-      portfolio-type-name var(--typing-duration) steps(var(--name-characters), end) var(--typing-delay) both,
-      portfolio-blink-caret 1s step-end infinite;
+      caret-glide var(--line-duration) linear var(--line-start) both,
+      caret-on 1ms linear var(--line-start) forwards;
+  }
+
+  /* "Hi, I'm" hands its caret over to the name. */
+  .portfolio-intro__greeting::after {
+    animation:
+      caret-glide var(--line-duration) linear var(--line-start) both,
+      caret-on 1ms linear var(--line-start) forwards,
+      caret-off 1ms linear var(--name-start) forwards;
+  }
+
+  /* The name's caret keeps blinking softly once the name is out. */
+  .portfolio-intro__name-line::after {
+    animation:
+      caret-glide var(--line-duration) linear var(--line-start) both,
+      caret-on 1ms linear var(--line-start) forwards,
+      caret-blink 0.55s ease-in-out var(--name-end) infinite alternate;
   }
 
   .portfolio-intro__copy > :is(p, nav) {
-    animation: portfolio-intro-reveal 450ms ease-out
-      calc(var(--typing-delay) + var(--typing-duration)) backwards;
+    animation: portfolio-intro-reveal 450ms ease-out var(--intro-reveal) backwards;
+  }
+
+  @keyframes type-reveal {
+    from { inline-size: 0; }
+    to { inline-size: calc((var(--chars) + 0.8) * 1ch); }
+  }
+
+  /* Moves on the same layout track as the text reveal, so the caret and
+     the letters stay exactly in step. */
+  @keyframes caret-glide {
+    from { margin-inline-start: 0; }
+    to { margin-inline-start: calc(var(--chars) * 1ch); }
+  }
+
+  @keyframes caret-on {
+    to { opacity: 1; }
+  }
+
+  @keyframes caret-off {
+    to { opacity: 0; }
+  }
+
+  @keyframes caret-blink {
+    from { opacity: 1; }
+    to { opacity: 0; }
   }
 
   @keyframes portfolio-intro-reveal {
@@ -181,15 +289,6 @@ html.portfolio-scroll-locked {
       opacity: 1;
       translate: 0 0;
     }
-  }
-
-  @keyframes portfolio-type-name {
-    from { inline-size: 0; }
-    to { inline-size: var(--name-width); }
-  }
-
-  @keyframes portfolio-blink-caret {
-    50% { border-inline-end-color: transparent; }
   }
 }
 
@@ -313,12 +412,27 @@ html.portfolio-scroll-locked {
   color: var(--accent);
 }
 
+/* Blue crayon panel. The texture is drawn in code (an SVG noise filter),
+   so no image file or licence is needed: one layer of long diagonal
+   streaks like crayon strokes, one of fine pigment specks. A white wash on
+   top keeps it pale; all text is at least 4.5:1 on the darkest strokes. */
 .project-detail {
+  --text: #102a43;
+  --muted: #1b3a57;
+  --accent: #8a2f55;
+  --line: #6fa9c4;
+  --page: #f4fafd;
+  --crayon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.42' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.56 0 0 0 0 0.8 1.9 0 0 0 -0.62'/%3E%3C/filter%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.38 0 0 0 0 0.66 2.4 0 0 0 -1.3'/%3E%3C/filter%3E%3Cg transform='translate(600 600) rotate(-28) translate(-1000 -1000)'%3E%3Crect width='2000' height='2000' filter='url(%23s)'/%3E%3C/g%3E%3Crect width='1200' height='1200' filter='url(%23g)'/%3E%3C/svg%3E");
+  color-scheme: light;
   min-width: 0;
   padding: clamp(1rem, 4vw, 2rem);
   border: 1px solid var(--line);
-  background: var(--panel);
-  box-shadow: 5px 5px 0 #090e12;
+  background:
+    linear-gradient(#ffffff8c, #ffffff8c),
+    var(--crayon) center / cover no-repeat,
+    #e3f3fa;
+  box-shadow: 5px 5px 0 #102a43;
+  color: var(--text);
 }
 
 .project-detail h4 {
@@ -328,21 +442,99 @@ html.portfolio-scroll-locked {
   letter-spacing: -0.045em;
 }
 
+.project-gallery__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  align-items: start;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.project-gallery__track > .project-detail__photo {
+  scroll-snap-align: start;
+}
+
+.project-gallery--multiple .project-gallery__track {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  gap: 0.75rem;
+  padding-inline: 6%;
+}
+
+.project-gallery--multiple .project-detail__photo {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  border-radius: 0.65rem;
+}
+
+.project-gallery__controls:not([hidden]) {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--gallery-slides), minmax(0, 1fr));
+  max-inline-size: 27rem;
+  margin: 1.25rem auto 0;
+  border-block-start: 1px dashed var(--line);
+}
+
+.project-gallery__controls::before {
+  content: "";
+  position: absolute;
+  left: calc((var(--gallery-current, 0) + 0.5) * 100% / var(--gallery-slides));
+  top: 0;
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+  background: var(--accent);
+  clip-path: polygon(98% 50%, 37% 58%, 13% 87%, 24% 57%, 5% 57%, 0 68%, 0 32%, 5% 43%, 24% 43%, 13% 13%, 37% 42%);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-gallery__controls::before {
+    transition: left 240ms ease-out;
+  }
+}
+
+.project-gallery__controls button {
+  display: grid;
+  place-items: center;
+  min-block-size: 2.75rem;
+  padding: 0.6rem 0.25rem 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.project-gallery__controls button[aria-current="true"] {
+  color: var(--accent);
+}
+
+.project-gallery__track:focus-visible,
+.project-gallery__controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .project-detail__photo {
   box-sizing: border-box;
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: auto;
   border: 1px solid var(--line);
   background: var(--page);
-  object-fit: contain;
 }
 
 .project-detail__placeholder {
   display: grid;
+  aspect-ratio: 16 / 9;
   place-items: center;
   padding: 1rem;
-  background-image: repeating-linear-gradient(135deg, transparent 0 11px, #303c58 12px 13px);
+  background-image: repeating-linear-gradient(135deg, transparent 0 11px, #c4e2ee 12px 13px);
   color: var(--muted);
   font-size: 0.85rem;
   text-align: center;
@@ -350,8 +542,22 @@ html.portfolio-scroll-locked {
 
 .project-detail__reflection {
   display: grid;
-  gap: 1rem;
-  margin-top: 1.25rem;
+  align-content: start;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  max-block-size: clamp(12rem, 40vh, 24rem);
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  overflow-y: auto;
+  /* A soft cream card behind the write-up, so long paragraphs never sit
+     directly on cloud outlines. */
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border-radius: 10px;
+  background: #ffffffe0;
+  box-shadow: 0 1px 0 #6fa9c433, inset 0 0 0 1px #6fa9c459;
+}
+
+.project-detail__reflection:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .project-detail__reflection h5,
@@ -360,12 +566,19 @@ html.portfolio-scroll-locked {
 }
 
 .project-detail__reflection h5 {
-  font-size: 1rem;
+  font-size: clamp(1.125rem, 1.8vw, 1.35rem);
 }
 
 .project-detail__reflection p {
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
   color: var(--muted);
+  font-family: "EB Garamond", Garamond, Georgia, serif;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.55;
+}
+
+.project-detail__reflection p + p {
+  margin-top: 0.9em;
 }
 
 @media (width < 48rem) {

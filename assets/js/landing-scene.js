@@ -3,8 +3,7 @@ const canvas = intro.querySelector("canvas");
 const context = canvas.getContext("2d");
 const pig = intro.querySelector(".portfolio-intro__pig");
 const allowMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-const start = intro.querySelector("arcade-button input");
-const arcade = start.closest("arcade-button");
+const start = intro.querySelector(".portfolio-intro__projects-button");
 const projects = document.getElementById("projects");
 const page = document.documentElement;
 
@@ -12,42 +11,13 @@ page.classList.add("portfolio-scroll-locked");
 projects.inert = true;
 window.scrollTo({ top: 0, behavior: "instant" });
 
-start.setAttribute("aria-label", "Check out my projects");
-
-start.addEventListener("click", (event) => {
-  if (arcade.dataset.phase) event.preventDefault();
-});
-
-start.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") {
-    event.preventDefault();
-    start.click();
-  }
-});
-
-start.addEventListener("change", () => {
-  if (!start.checked) return;
-
-  function showLoading() {
-    arcade.dataset.phase = "loading";
-    window.setTimeout(() => {
-      start.checked = false;
-      delete arcade.dataset.phase;
-      page.classList.remove("portfolio-scroll-locked");
-      projects.inert = false;
-      hidePig();
-      projects.scrollIntoView({ block: "start" });
-      projects.setAttribute("tabindex", "-1");
-      projects.focus({ preventScroll: true });
-    }, 3000);
-  }
-
-  arcade.dataset.phase = "playing";
-  if (allowMotion.matches) {
-    window.setTimeout(showLoading, 5000);
-  } else {
-    showLoading();
-  }
+start.addEventListener("click", () => {
+  page.classList.remove("portfolio-scroll-locked");
+  projects.inert = false;
+  hidePig();
+  projects.scrollIntoView({ block: "start" });
+  projects.setAttribute("tabindex", "-1");
+  projects.focus({ preventScroll: true });
 });
 
 if (context) {
