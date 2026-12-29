@@ -188,6 +188,19 @@
   year: Year 4
   title: "Building an AI Agent for Invoice Control"
   category: Rikai Internship
+  photos:
+    - src: "/assets/images/projects/rikai-bouncerap-003.png"
+      alt: "Bouncer AP dashboard: 12 invoices received, split into posted by rules, awaiting review, decided by a person and rejected by rules"
+      label: Dashboard
+    - src: "/assets/images/projects/rikai-bouncerap-001.png"
+      alt: "Jira timeline of the bouncer-ap-project epic, with its completed tasks across Sprint 2"
+      label: Jira timeline
+    - src: "/assets/images/projects/rikai-bouncerap-002.png"
+      alt: "GitHub repository for bouncer-ap-mcp, showing its folders and recent commits"
+      label: Repository
+    - src: "/assets/images/projects/rikai-bouncerap-004.png"
+      alt: "Presentation slide titled Four outcomes: auto approve, pending review, waiting receipt and rejected"
+      label: Slides
   overview: |-
     During my first month at RIKAI, I worked with another intern to develop Bouncer AP MCP, an accounts-payable (AP) agent designed for small businesses in Singapore.
 
@@ -234,6 +247,22 @@
   year: Year 4
   title: "Training Computer Vision Model for Construction Sites"
   category: Rikai Internship
+  photos:
+    - src: "/assets/images/projects/rikai-cv-001.png"
+      alt: "GitHub repository for ppe-safety-compliance, showing its folders and recent commits"
+      label: Repository
+    - src: "/assets/images/projects/rikai-cv-002.png"
+      alt: "Jira sprint board with the ppe-safety-compliance tasks in To Do, In Progress, Review and Done"
+      label: Jira board
+    - src: "/assets/images/projects/rikai-cv-003.png"
+      alt: "CVAT annotation tool with a danger-zone polygon drawn under an aircraft on a carrier deck"
+      label: Annotation
+    - src: "/assets/images/projects/rikai-cv-004.png"
+      alt: "Model output on a tunnel-site photo: boxes for a person, a hardhat and a missing safety vest, with a danger zone marked in orange"
+      label: Detection 1
+    - src: "/assets/images/projects/rikai-cv-005.png"
+      alt: "Model output on a photo of power-line workers: boxes for a person, a hardhat and a missing mask, with a danger zone marked in orange"
+      label: Detection 2
   overview: |-
     In my second month at RIKAI, I worked with another intern on PPE Safety Compliance, a computer vision system that watches construction-site CCTV for two preventable dangers: workers without hardhats or safety vests, and workers entering danger zones or getting too close to machinery. A YOLOv8 detector finds workers, PPE and machinery in each frame. A rule engine decides who is wearing what, ByteTrack keeps each worker's ID stable across frames, and a time filter raises an alert only when a violation lasts more than 2 seconds. That way one glitchy frame can't cause the alert fatigue that gets safety systems switched off.
 
@@ -264,6 +293,22 @@
   year: Year 4
   title: Foodgle Inventory Management Project
   category: "[NIE499] Capstone Project"
+  photos:
+    - src: "/assets/images/projects/fyp-001.png"
+      alt: "Foodgle Stocktake Manager Telegram bot: counting corn flour, comparing it with the system count and finishing the stocktake"
+      label: Telegram bot
+    - src: "/assets/images/projects/fyp-002.png"
+      alt: "POS Starter point-of-sale screen with product tiles, stock levels and the current order"
+      label: POS
+    - src: "/assets/images/projects/fyp-003.png"
+      alt: "Slack sprint-1 channel with test updates and a sprint review listing the completed MVP features"
+      label: Sprint review
+    - src: "/assets/images/projects/fyp-004.png"
+      alt: "Foodgle Inventory Google Sheet master list with SKU, quantity, variance, replenishment threshold and cost columns"
+      label: Inventory sheet
+    - src: "/assets/images/projects/fyp-005.png"
+      alt: "Make.com scenario for the Foodgle Telegram bot, linking Telegram, Google Sheets, database and email modules"
+      label: Automation
   overview: |-
     For my final-year capstone project, my team of three is developing a digital inventory system for Foodgle Pte. Ltd., with our first trial taking place at their Munch drink stall in Ngee Ann Polytechnic.
 
