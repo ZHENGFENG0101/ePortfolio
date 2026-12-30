@@ -74,7 +74,8 @@
           </section>
         </div>
         {% if project.link and project.link != "" %}
-        <p><a class="portfolio-intro__link" href="{{ project.link | relative_url | escape }}">View project work</a></p>
+        <p class="project-detail__link"><a class="portfolio-intro__link" href="{{ project.link | relative_url | escape }}"
+          target="_blank" rel="noopener">{{ project.link_label | default: "View project work" }}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         {% endif %}
       </article>
     </div>

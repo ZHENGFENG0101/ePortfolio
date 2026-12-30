@@ -866,11 +866,21 @@ html.portfolio-scroll-locked {
     flex-shrink: 0;
   }
 
-  /* A single photo gives up height first when space is tight. (Galleries
-     keep their size: each slide is capped at 38% of the screen below.) */
+  /* The grey placeholder gives up height first when space is tight. */
   .project-picker--interactive .project-detail > .project-detail__photo {
     flex: 0 1 auto;
     min-block-size: 7rem;
+  }
+
+  /* A single real photo keeps its size like a gallery photo (capped at
+     38% of the screen below), with its frame hugging the picture; the
+     text box underneath scrolls instead. */
+  .project-picker--interactive .project-detail > .project-detail__photo:not(.project-detail__placeholder) {
+    flex: 0 0 auto;
+    align-self: center;
+    width: auto;
+    max-width: 100%;
+    height: auto;
   }
 
   .project-picker--interactive .project-detail .project-detail__photo {
@@ -904,4 +914,103 @@ html.portfolio-scroll-locked {
   .project-picker--interactive .project-detail .project-detail__reflection {
     margin-top: 0.75rem;
   }
+}
+
+/* Full-size photo viewer (photo-zoom.js). */
+img.project-detail__photo[role="button"] {
+  cursor: zoom-in;
+}
+
+img.project-detail__photo[role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.photo-zoom {
+  box-sizing: border-box;
+  inline-size: 100vw;
+  max-inline-size: 100vw;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 3rem);
+  border: 0;
+  background: transparent;
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: zoom-out;
+}
+
+.photo-zoom::backdrop {
+  background: #0d1520e6;
+}
+
+/* As wide as the screen allows (up to the photo's own size); tall posters
+   scroll, so their text is readable. */
+.photo-zoom__image {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-inline: auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 12px 40px #00000080;
+  background: #fff;
+  cursor: default;
+}
+
+.photo-zoom__close {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #102a43;
+  color: #fff;
+  font: 700 1.6rem/1 "Anonymous Pro", ui-monospace, monospace;
+  cursor: pointer;
+}
+
+.photo-zoom__close:focus-visible {
+  outline: 2px dashed #fff;
+  outline-offset: 3px;
+}
+
+/* A project's document link (e.g. a PDF report), under the write-up. */
+.project-detail__link {
+  margin: clamp(1rem, 2.5vw, 1.5rem) 0 0;
+}
+
+.project-detail__link .portfolio-intro__link {
+  margin-top: 0;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--accent);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: #ffffffd9;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.project-detail__link .portfolio-intro__link::after {
+  content: " \2197";
+}
+
+.project-detail__link .portfolio-intro__link:hover {
+  background: #fff;
+  text-decoration: underline;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

@@ -3,6 +3,16 @@
   year: Year 1
   title: Experiential Team Bonding
   category: ETB
+  photos:
+    - src: "/assets/images/projects/etb-001.jpg"
+      alt: "Group selfie of the ETB team under a covered walkway"
+      label: Team selfie
+    - src: "/assets/images/projects/etb-002.jpg"
+      alt: "Team members holding their phones together in a circle, seen from above"
+      label: Phones in
+    - src: "/assets/images/projects/etb-003.jpg"
+      alt: "Another group selfie of the ETB team on campus"
+      label: The group
   overview: |-
     Before starting at SUSS in July 2023, I took part in Experiential Teambuilding (ETB), a three-day orientation programme for incoming freshmen. I was placed in Group 10 with nine other freshmen from very different programmes, including supply chain management, social work, early childhood education, accountancy, marketing and public safety. Before the programme, each of us completed the CliftonStrengths assessment, which we used on the first day to understand our own strengths and how we might work together.
 
@@ -24,6 +34,8 @@
   year: Year 1
   title: Dragonboating
   category: CCA
+  photo: "/assets/images/projects/db-001.jpg"
+  photo_alt: "Team SUSS dragon boat crew in red race vests, posing together on the steps at the race venue"
   overview: >-
     Dragonboating has always been a sport that fosters team camaraderie, sportsmanship and individual resilience. However, 
     that is not all there is to it. Throughout my rowing journey, I made new friends and formed unforgettable memories. I learned 
@@ -51,6 +63,8 @@
   year: Year 1
   title: SCDF Lifesavers Innovation Challenge
   category: Hackathon
+  link: "/assets/docs/scdf-hackathon-proposal.pdf"
+  link_label: "Read our SmartAlert proposal (PDF)"
   overview: |-
     The SCDF-Dell Innovation Challenge 2024 challenged participants to explore how technology could improve emergency response operations. My team came up with SmartAlert, a computer vision system that uses existing street surveillance cameras to detect vehicles or objects blocking fire hydrants and fire engine accessways. Our proposal made it into the top 16 teams, although we did not progress beyond that stage.
 
@@ -78,6 +92,16 @@
   year: Year 2
   title: Working with City Sprouts
   category: "[NIE301] Community Learning"
+  photos:
+    - src: "/assets/images/projects/nie301-001.jpg"
+      alt: "Project poster: City Sprouts for Seniors, Knowledge on Nutrition, Health and Growth, with the approach, results and conclusion"
+      label: Poster
+    - src: "/assets/images/projects/nie301-002.png"
+      alt: "Slide titled Dry weather plan: a sharing session, a DIY vertical-farm workshop and an urban farm tour"
+      label: Plan
+    - src: "/assets/images/projects/nie301-003.png"
+      alt: "Slide of service-learning values: reciprocity, community voice, student voice, meaningful service and reflection"
+      label: Values
   overview: |-
     In NIE301 Learning with Communities (January 2025), my group of five worked with City Sprouts, a social enterprise that runs urban farms to reconnect people with nature and food. We planned and ran a one-day programme, City Sprouts for Seniors: Knowledge on Nutrition, Health & Growth, for seniors from an Active Ageing Centre.
     
@@ -103,6 +127,20 @@
   year: Year 3
   title: "Understanding Animal Welfare @ Bangkok"
   category: "[NIE351] Interdisciplinary Global Learning" 
+  photos:
+    - src: "/assets/images/projects/nie351-001.jpg"
+      alt: "The project group standing on a sports field on a university campus in Bangkok"
+      label: Our group
+    - src: "/assets/images/projects/nie351-002.mp4"
+      type: video
+      alt: "Video of a water buffalo being fed grass at the edge of a pond"
+      label: Feeding video
+    - src: "/assets/images/projects/nie351-003.jpg"
+      alt: "Cows and calves eating greens in a covered shelter"
+      label: Cattle shelter
+    - src: "/assets/images/projects/nie351-004.jpg"
+      alt: "Free-roaming chickens gathered around red feeders under the trees"
+      label: Chickens
   overview: |-
     In NIE351 Interdisciplinary Global Learning (2026), my group studied wildlife tourism in Thailand ahead of a field trip to Bangkok. We framed our topic as a wicked problem: animal attractions bring jobs and income to local communities, but the same business model can reward practices that harm animal welfare. Reform is therefore hard without hurting livelihoods, cultural practices and tourism revenue.
 
