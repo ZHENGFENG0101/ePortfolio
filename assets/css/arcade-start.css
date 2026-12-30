@@ -546,31 +546,6 @@ MIT License, Copyright (c) andrew-demchenk0 (A) */
 }
 
 @scope (.portfolio-intro__nav) {
-  .portfolio-intro__about-button {
-    box-sizing: border-box;
-    display: grid;
-    flex: 1 1 auto;
-    place-items: center;
-    min-width: 0;
-    height: clamp(3.25rem, 12vw, 4.75rem);
-    border: 0.375rem solid #99cfd4;
-    border-radius: 10rem;
-    background: #271c22;
-    box-shadow: 0 0.2rem 0.65rem #951d4166;
-    color: #ffd600;
-    font-family: "Anonymous Pro", monospace;
-    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
-    letter-spacing: 0.035em;
-    text-align: center;
-    text-decoration: none;
-    transition: none;
-  }
-
-  .portfolio-intro__about-button:focus-visible {
-    outline: 2px solid #271c22;
-    outline-offset: 4px;
-  }
-
   arcade-machine {
     flex: 1 1 auto;
     min-width: 0;
@@ -854,10 +829,6 @@ MIT License, Copyright (c) andrew-demchenk0 (A) */
     align-items: center;
     justify-content: center;
     min-width: 0;
-    height: auto;
-  }
-
-  .portfolio-intro__about-button {
     height: auto;
   }
 

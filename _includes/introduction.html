@@ -17,23 +17,7 @@
           <span class="portfolio-intro__name type-line__text">ZHENG FENG.</span>
         </span>
       </h1>
-      <!-- About Me: when the About Me button is clicked, its letter tiles fly
-           down one by one and become the pieces of this card (about-reveal.js). -->
-      <section class="portfolio-intro__about" id="about-me" aria-label="About me" tabindex="-1" hidden>
-        <div class="about-card__pieces" aria-hidden="true"></div>
-        <div class="about-card__text">
-          <p>I'm a B.S. Information &amp; Communication Technology student at SUSS, graduating in 2027. I'm passionate about and fascinated by ML/DL, LLMs and all things AI.</p>
-          <p>.</p>
-        </div>
-        <button class="about-card__close" type="button" aria-label="Close About Me">&times;</button>
-      </section>
       <nav class="portfolio-intro__nav" aria-label="Portfolio navigation">
-        <div class="portfolio-intro__nav-item">
-          <a class="portfolio-intro__about-button btn fx-59" href="{{ '/about/' | relative_url }}"
-            aria-controls="about-me" aria-expanded="false">
-            {% include flap-label.html text="About Me" %}
-          </a>
-        </div>
         <div class="portfolio-intro__nav-item">
           {% include arcade-start.html %}
         </div>
