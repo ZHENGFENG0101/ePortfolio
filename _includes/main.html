@@ -57,7 +57,7 @@
         <img class="project-detail__photo" src="{{ project.photo | relative_url }}"
           alt="{{ project.photo_alt | escape }}" loading="lazy">
         {% else %}
-        <div class="project-detail__photo project-detail__placeholder">Project photo or screenshot</div>
+        <div class="project-detail__photo project-detail__placeholder">No photos to show</div>
         {% endif %}
         <div class="project-detail__reflection" role="region" aria-label="Project write-up" tabindex="0">
           <section>
