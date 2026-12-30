@@ -11,3 +11,4 @@ arcade_start: true
 <script type="module" src="{{ '/assets/js/projects-moon.js' | relative_url }}"></script>
 <script type="module" src="{{ '/assets/js/landing-scene.js' | relative_url }}"></script>
 <script type="module" src="{{ '/assets/js/about-reveal.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/photo-zoom.js' | relative_url }}"></script>
